@@ -1,0 +1,51 @@
+
+{
+  "projects": [
+    {
+      "id": 1,
+      "title": "EduLearn - Learning Management System",
+      "description": "A full-stack Learning Management System with Admin, Instructor and Student roles. Includes course management, JWT authentication, role-based access control and file uploads using Cloudinary.",
+      "image": "",
+      "github": "https://github.com/ParavinMulla786",
+      "demo": "",
+      "tech": [
+        "React",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "JWT",
+        "Cloudinary"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Multi-Vendor E-Commerce",
+      "description": "A MERN stack e-commerce application with Admin, Vendor and Customer roles, supporting product management and shopping functionality.",
+      "image": "",
+      "github": "https://github.com/ParavinMulla786",
+      "demo": "",
+      "tech": [
+        "React",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Mongoose"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Smart e-Waste Collection and Management",
+      "description": "A full-stack application for e-waste collection and management, featuring role-based access, dashboards, REST APIs and email integration.",
+      "image": "",
+      "github": "https://github.com/ParavinMulla786",
+      "demo": "",
+      "tech": [
+        "Java",
+        "Spring Boot",
+        "React",
+        "MongoDB",
+        "REST API"
+      ]
+    }
+  ]
+}

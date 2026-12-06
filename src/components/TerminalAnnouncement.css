@@ -1,0 +1,125 @@
+
+.terminal-announcement-container {
+    position: fixed;
+    bottom: 100px;
+    right: 30px;
+    z-index: 10000;
+
+    background: rgba(13, 17, 23, 0.95);
+    border: 1px solid var(--primary);
+    border-radius: var(--radius-lg);
+
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.announcement-content {
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: white;
+}
+
+.announcement-content i:first-child {
+    font-size: 1.5rem;
+    color: var(--primary);
+    animation: pulse 2s infinite;
+}
+
+.announcement-text p {
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.announcement-text span {
+    font-size: 0.75rem;
+    color: #94a3b8;
+}
+
+.announcement-text code {
+    background: rgba(99, 102, 241, 0.2);
+    padding: 1px 4px;
+    border-radius: 4px;
+    color: var(--primary);
+    font-family: 'Space Mono', monospace;
+}
+
+.announcement-close {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 1.25rem;
+    padding: 0;
+    margin-left: auto;
+    transition: color 0.3s;
+}
+
+.announcement-close:hover {
+    color: white;
+}
+
+.announcement-close:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+.announcement-progress-bar {
+    height: 3px;
+    width: 100%;
+    background: var(--primary-gradient);
+    transform-origin: left;
+    animation: announcementProgress 10s linear forwards;
+}
+
+@keyframes announcementProgress {
+    from {
+        transform: scaleX(1);
+    }
+
+    to {
+        transform: scaleX(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.5s ease-out forwards;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .terminal-announcement-container {
+        display: none !important;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .terminal-announcement-container,
+    .announcement-content i:first-child,
+    .announcement-progress-bar,
+    .fade-in-up {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .announcement-progress-bar {
+        transform: scaleX(0);
+    }
+}

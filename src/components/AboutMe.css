@@ -1,0 +1,669 @@
+
+/* ===================================================
+   ABOUT ME SECTION — Light Theme
+   Portfolio: Paravin Mulla
+   =================================================== */
+
+.about-me-section {
+    position: relative;
+    padding: 6rem 0 5rem;
+    background: transparent;
+    overflow: hidden;
+}
+
+/* ===================================================
+   BACKGROUND ACCENTS
+   =================================================== */
+
+.am-bg-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.am-blob-1 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(
+        circle,
+        rgba(99, 102, 241, 0.08) 0%,
+        transparent 70%
+    );
+    top: -80px;
+    left: -80px;
+}
+
+.am-blob-2 {
+    width: 600px;
+    height: 400px;
+    background: radial-gradient(
+        circle,
+        rgba(236, 72, 153, 0.06) 0%,
+        transparent 70%
+    );
+    bottom: -60px;
+    right: -100px;
+}
+
+/* ===================================================
+   OUTER WRAPPER
+   =================================================== */
+
+.am-outer {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+}
+
+/* ===================================================
+   SCROLL REVEAL
+   =================================================== */
+
+.am-reveal {
+    opacity: 0;
+    transform: translateY(36px);
+    transition:
+        opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--am-delay, 0s);
+}
+
+.am-reveal.am-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===================================================
+   TOP ROW — INTRODUCTION + PROFILE PHOTO
+   =================================================== */
+
+.am-top-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    gap: 4rem;
+    align-items: center;
+}
+
+/* ===================================================
+   LEFT COLUMN — INTRODUCTION
+   =================================================== */
+
+.am-left {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+/* Eyebrow */
+
+.am-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    width: fit-content;
+    padding: 0.35rem 1rem;
+    margin-bottom: 1.25rem;
+
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+
+    color: #6366f1;
+    background: rgba(99, 102, 241, 0.08);
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    border-radius: 100px;
+}
+
+.am-eyebrow i {
+    font-size: 1rem;
+}
+
+/* Heading */
+
+.am-heading-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-bottom: 1.4rem;
+}
+
+.am-heading {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    line-height: 1.15;
+    color: #0f172a;
+}
+
+.am-name-highlight {
+    background: linear-gradient(
+        135deg,
+        #857a03 0%,
+        #201f01 50%,
+        #8d7b00 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Nickname / Designation */
+
+.am-nickname,
+.am-nickname a {
+    display: inline-block;
+    width: fit-content;
+
+    font-family: monospace;
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+
+    color: #4b5766;
+    text-decoration: none;
+
+    transform-origin: left center;
+    transition: transform 0.2s ease;
+}
+
+.am-nickname:hover {
+    transform: scale(1.05);
+}
+
+/* Introduction paragraphs */
+
+.am-bio {
+    margin-bottom: 0.9rem;
+    font-size: 1rem;
+    line-height: 1.85;
+    color: #475569;
+}
+
+.am-bio strong {
+    color: #1e293b;
+    font-weight: 600;
+}
+
+/* ===================================================
+   QUICK INFORMATION TAGS
+   =================================================== */
+
+.am-quick-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.4rem;
+}
+
+.am-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+
+    padding: 0.4rem 0.9rem;
+
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 100px;
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.am-tag:hover {
+    background: #ffffff;
+    border-color: #c7d2fe;
+    transform: translateY(-2px);
+}
+
+.am-tag i {
+    font-size: 0.9rem;
+}
+
+/* Availability tag */
+
+.am-tag-available {
+    color: #059669;
+    background: rgba(16, 185, 129, 0.07);
+    border-color: rgba(16, 185, 129, 0.4);
+    font-weight: 600;
+}
+
+.am-tag-available i {
+    color: #10b981;
+    animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.35;
+    }
+}
+
+/* ===================================================
+   RIGHT COLUMN — PROFILE PHOTO
+   =================================================== */
+
+.am-right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+}
+
+.am-photo-frame {
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+    height: 440px;
+    flex-shrink: 0;
+}
+
+.am-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: top center;
+
+    border: 3px solid rgba(99, 102, 241, 0.12);
+    border-radius: 24px;
+
+    box-shadow:
+        0 20px 60px rgba(99, 102, 241, 0.15),
+        0 4px 16px rgba(0, 0, 0, 0.08);
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.am-photo-frame:hover .am-photo {
+    transform: translateY(-4px);
+    box-shadow:
+        0 25px 65px rgba(99, 102, 241, 0.2),
+        0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Photo badge */
+
+.am-photo-badge {
+    position: absolute;
+    bottom: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+
+    padding: 0.55rem 1.2rem;
+
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #6366f1;
+    white-space: nowrap;
+
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 100px;
+
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.am-photo-badge i {
+    font-size: 1rem;
+}
+
+/* Decorative photo corners */
+
+.am-photo-deco {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    pointer-events: none;
+}
+
+.am-deco-1 {
+    top: -12px;
+    right: -12px;
+
+    border-top: 3px solid #6366f1;
+    border-right: 3px solid #6366f1;
+    border-radius: 0 12px 0 0;
+
+    opacity: 0.5;
+}
+
+.am-deco-2 {
+    bottom: 20px;
+    left: -12px;
+
+    border-bottom: 3px solid #ec4899;
+    border-left: 3px solid #ec4899;
+    border-radius: 0 0 0 12px;
+
+    opacity: 0.5;
+}
+
+/* ===================================================
+   ACHIEVEMENTS SECTION HEADING
+   =================================================== */
+
+.am-sub-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    margin-bottom: 1.75rem;
+
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.am-sub-heading i {
+    font-size: 1.35rem;
+    color: #6366f1;
+}
+
+/* ===================================================
+   ACHIEVEMENTS GRID
+   =================================================== */
+
+.am-achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+/* Achievement card */
+
+.am-ach-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+
+    min-width: 0;
+    padding: 1.25rem 1.4rem;
+
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+
+    cursor: default;
+
+    transition:
+        border-color 0.3s ease,
+        background 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.am-ach-card:hover {
+    border-color: rgba(99, 102, 241, 0.3);
+    background: #fafbff;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(99, 102, 241, 0.1);
+}
+
+/* Achievement icon */
+
+.am-ach-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+
+    font-size: 1.35rem;
+    color: var(--ach-color, #6366f1);
+
+    background: color-mix(
+        in srgb,
+        var(--ach-color, #6366f1) 12%,
+        transparent
+    );
+
+    border: 1px solid color-mix(
+        in srgb,
+        var(--ach-color, #6366f1) 22%,
+        transparent
+    );
+
+    border-radius: 12px;
+
+    transition: transform 0.3s ease;
+}
+
+.am-ach-card:hover .am-ach-icon {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+/* Achievement text */
+
+.am-ach-text {
+    min-width: 0;
+}
+
+.am-ach-text h4 {
+    margin-bottom: 0.3rem;
+
+    font-size: 0.92rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #1e293b;
+}
+
+.am-ach-text p {
+    margin: 0;
+
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: #64748b;
+}
+
+/* ===================================================
+   TABLET RESPONSIVE — 1024px
+   =================================================== */
+
+@media (max-width: 1024px) {
+    .about-me-section {
+        padding: 5rem 0 4rem;
+    }
+
+    .am-top-row {
+        grid-template-columns: minmax(0, 1fr) 320px;
+        gap: 2.5rem;
+    }
+
+    .am-photo-frame {
+        max-width: 320px;
+        height: 380px;
+    }
+
+    .am-achievements-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ===================================================
+   MOBILE RESPONSIVE — 768px
+   =================================================== */
+
+@media (max-width: 768px) {
+    .about-me-section {
+        padding: 4rem 0 3rem;
+    }
+
+    .am-outer {
+        gap: 3rem;
+    }
+
+    .am-top-row {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    /* Photo above introduction on mobile */
+
+    .am-right {
+        order: -1;
+    }
+
+    .am-photo-frame {
+        width: 100%;
+        max-width: 340px;
+        height: 360px;
+        margin: 0 auto;
+    }
+
+    .am-left {
+        width: 100%;
+    }
+
+    .am-heading {
+        font-size: clamp(1.8rem, 6vw, 2.4rem);
+    }
+
+    .am-bio {
+        font-size: 0.95rem;
+        line-height: 1.8;
+    }
+
+    .am-achievements-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ===================================================
+   SMALL MOBILE RESPONSIVE — 600px
+   =================================================== */
+
+@media (max-width: 600px) {
+    .am-achievements-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .am-ach-card {
+        padding: 1.1rem;
+    }
+
+    .am-sub-heading {
+        font-size: 1.1rem;
+    }
+}
+
+/* ===================================================
+   EXTRA SMALL MOBILE — 480px
+   =================================================== */
+
+@media (max-width: 480px) {
+    .about-me-section {
+        padding: 3.5rem 0 2.5rem;
+    }
+
+    .am-outer {
+        gap: 2.5rem;
+    }
+
+    .am-heading {
+        font-size: 1.75rem;
+    }
+
+    .am-nickname,
+    .am-nickname a {
+        font-size: 1rem;
+    }
+
+    .am-photo-frame {
+        height: 300px;
+        max-width: 280px;
+    }
+
+    .am-photo {
+        border-radius: 18px;
+    }
+
+    .am-photo-badge {
+        padding: 0.5rem 0.9rem;
+        font-size: 0.72rem;
+    }
+
+    .am-tag {
+        padding: 0.35rem 0.7rem;
+        font-size: 0.72rem;
+    }
+
+    .am-ach-card {
+        gap: 0.8rem;
+        padding: 1rem;
+    }
+
+    .am-ach-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+
+    .am-ach-text h4 {
+        font-size: 0.88rem;
+    }
+
+    .am-ach-text p {
+        font-size: 0.78rem;
+    }
+}
+
+/* ===================================================
+   REDUCED MOTION — ACCESSIBILITY
+   =================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .am-reveal,
+    .am-ach-card,
+    .am-ach-icon,
+    .am-photo,
+    .am-tag,
+    .am-nickname {
+        transition: none;
+        animation: none;
+    }
+
+    .am-reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+    .am-tag-available i {
+        animation: none;
+    }
+
+    .am-ach-card:hover,
+    .am-photo-frame:hover .am-photo {
+        transform: none;
+    }
+}

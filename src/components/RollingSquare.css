@@ -1,0 +1,80 @@
+
+/* ===================================
+   ROLLING SQUARE
+   Decorative scroll animation
+   =================================== */
+
+.rolling-square-container {
+    position: fixed;
+    top: 50%;
+    left: -14vh;
+    z-index: 0;
+
+    pointer-events: none;
+    transform: translateY(-50%);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 0.8s ease,
+        visibility 0.8s ease;
+
+    will-change: opacity;
+}
+
+.rolling-square-container.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Square */
+.rolling-square {
+    width: 40vh;
+    height: 40vh;
+
+    background: var(--primary-gradient);
+    border-radius: 20px;
+
+    border: 4px solid rgba(255, 255, 255, 0.104);
+
+    box-shadow:
+        0 0 50px rgba(99, 101, 241, 0.137);
+
+    backdrop-filter: blur(8px);
+
+    opacity: 0.25;
+
+    will-change: transform;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .rolling-square-container {
+        left: -20px;
+    }
+
+    .rolling-square {
+        width: 60px;
+        height: 60px;
+        border-radius: 12px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .rolling-square-container {
+        display: none;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .rolling-square-container {
+        transition: none;
+    }
+
+    .rolling-square {
+        will-change: auto;
+    }
+}
