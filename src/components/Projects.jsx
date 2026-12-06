@@ -1,5 +1,5 @@
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import Loader from './Loader';
 import './Projects.css';
@@ -7,8 +7,12 @@ import './Projects.css';
 const GITHUB_USERNAME = 'ParavinMulla786';
 const CARDS_PER_PAGE = 3;
 const GITHUB_VIEW_ALL_AFTER = 12;
+const TAB_TRANSITION_DELAY = 300;
+const EXPAND_TRANSITION_DELAY = 400;
 
-const langColors = {
+const GITHUB_API_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos`;
+
+const LANG_COLORS = {
     JavaScript: '#f1e05a',
     TypeScript: '#3178c6',
     Python: '#3572A5',
@@ -30,92 +34,105 @@ const langColors = {
 };
 
 const Projects = () => {
+    // --------------------------------
+    // Main states
+    // --------------------------------
+
     const [activeTab, setActiveTab] = useState('top');
     const [isTabSwitching, setIsTabSwitching] = useState(false);
 
     // Featured projects
     const [topProjects, setTopProjects] = useState([]);
     const [topLoading, setTopLoading] = useState(true);
-    const [topError, setTopError] = useState(null);
+    const [topError, setTopError] = useState('');
 
     // GitHub repositories
     const [githubRepos, setGithubRepos] = useState([]);
     const [githubLoading, setGithubLoading] = useState(true);
-    const [githubError, setGithubError] = useState(null);
+    const [githubError, setGithubError] = useState('');
+
+    // Pagination
     const [githubPage, setGithubPage] = useState(1);
+    const [showAllTop, setShowAllTop] = useState(false);
+
+    // Expansion animations
+    const [topExpanding, setTopExpanding] = useState(false);
     const [githubExpanding, setGithubExpanding] = useState(false);
 
-    // Expand featured projects
-    const [showAllTop, setShowAllTop] = useState(false);
-    const [topExpanding, setTopExpanding] = useState(false);
-
-    // Timer references
-    const tabTimerRef = useRef(null);
-    const expandTimerRef = useRef(null);
-
+    // Scroll reveal
     const [sectionRef, isSectionVisible] = useScrollReveal({
         threshold: 0.05,
     });
 
+    // Timer references
+    const tabTimerRef = useRef(null);
+    const topTimerRef = useRef(null);
+    const githubTimerRef = useRef(null);
+
     const currentYear = new Date().getFullYear();
 
     // --------------------------------
-    // Fetch featured projects from JSON
+    // Fetch featured projects
     // --------------------------------
-    const fetchTopProjects = async () => {
+
+    const fetchTopProjects = useCallback(async (signal) => {
         try {
             setTopLoading(true);
-            setTopError(null);
+            setTopError('');
 
-            const response = await fetch('/projects.json');
+            const response = await fetch('/projects.json', { signal });
 
             if (!response.ok) {
-                throw new Error('Failed to load projects.json');
+                throw new Error(
+                    `Unable to load featured projects (${response.status}).`
+                );
             }
 
             const data = await response.json();
 
-            if (!Array.isArray(data.projects)) {
-                throw new Error('Invalid projects.json format');
+            if (!data || !Array.isArray(data.projects)) {
+                throw new Error('Invalid projects.json format.');
             }
 
             setTopProjects(data.projects);
         } catch (error) {
-            setTopError(error.message);
-            console.error('Error loading projects:', error);
-        } finally {
-            setTopLoading(false);
-        }
-    };
+            if (error.name === 'AbortError') return;
 
-    useEffect(() => {
-        fetchTopProjects();
+            setTopError(error.message || 'Something went wrong.');
+            console.error('Featured projects error:', error);
+        } finally {
+            if (!signal?.aborted) {
+                setTopLoading(false);
+            }
+        }
     }, []);
 
     // --------------------------------
     // Fetch GitHub repositories
     // --------------------------------
-    const fetchGithubRepos = async () => {
+
+    const fetchGithubRepos = useCallback(async (signal) => {
         try {
             setGithubLoading(true);
-            setGithubError(null);
+            setGithubError('');
 
             const response = await fetch(
-                `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=100&type=public`
+                `${GITHUB_API_URL}?sort=updated&direction=desc&per_page=100&type=public`,
+                { signal }
             );
 
+            if (response.status === 403 || response.status === 429) {
+                throw new Error(
+                    'GitHub API rate limit reached. Please try again later.'
+                );
+            }
+
+            if (response.status === 404) {
+                throw new Error('GitHub username was not found.');
+            }
+
             if (!response.ok) {
-                if (response.status === 403 || response.status === 429) {
-                    throw new Error(
-                        'GitHub API rate limit reached. Please try again later.'
-                    );
-                }
-
-                if (response.status === 404) {
-                    throw new Error('GitHub user not found.');
-                }
-
-                throw new Error('Failed to load GitHub repositories.');
+                throw new Error('Unable to fetch GitHub repositories.');
             }
 
             const data = await response.json();
@@ -124,40 +141,59 @@ const Projects = () => {
                 throw new Error('Invalid GitHub API response.');
             }
 
-            const filtered = data
+            const filteredRepos = data
                 .filter((repo) => !repo.fork)
                 .sort(
                     (a, b) =>
-                        new Date(b.updated_at) - new Date(a.updated_at)
+                        new Date(b.updated_at).getTime() -
+                        new Date(a.updated_at).getTime()
                 );
 
-            setGithubRepos(filtered);
+            setGithubRepos(filteredRepos);
             setGithubPage(1);
         } catch (error) {
-            setGithubError(error.message);
-            console.error('Error loading GitHub repositories:', error);
+            if (error.name === 'AbortError') return;
+
+            setGithubError(error.message || 'Something went wrong.');
+            console.error('GitHub repositories error:', error);
         } finally {
-            setGithubLoading(false);
+            if (!signal?.aborted) {
+                setGithubLoading(false);
+            }
         }
-    };
+    }, []);
+
+    // --------------------------------
+    // Initial data fetching
+    // --------------------------------
 
     useEffect(() => {
-        fetchGithubRepos();
-    }, []);
+        const controller = new AbortController();
+
+        fetchTopProjects(controller.signal);
+        fetchGithubRepos(controller.signal);
+
+        return () => {
+            controller.abort();
+        };
+    }, [fetchTopProjects, fetchGithubRepos]);
 
     // --------------------------------
     // Cleanup timers
     // --------------------------------
+
     useEffect(() => {
         return () => {
             clearTimeout(tabTimerRef.current);
-            clearTimeout(expandTimerRef.current);
+            clearTimeout(topTimerRef.current);
+            clearTimeout(githubTimerRef.current);
         };
     }, []);
 
     // --------------------------------
     // Tab switching
     // --------------------------------
+
     const handleTabChange = (tab) => {
         if (tab === activeTab || isTabSwitching) return;
 
@@ -168,25 +204,29 @@ const Projects = () => {
         tabTimerRef.current = setTimeout(() => {
             setActiveTab(tab);
             setIsTabSwitching(false);
-        }, 300);
+        }, TAB_TRANSITION_DELAY);
     };
 
     // --------------------------------
     // Expand featured projects
     // --------------------------------
+
     const handleTopExpand = () => {
         if (topExpanding) return;
 
         setTopExpanding(true);
 
-        expandTimerRef.current = setTimeout(() => {
+        topTimerRef.current = setTimeout(() => {
             setShowAllTop(true);
             setTopExpanding(false);
-        }, 500);
+        }, EXPAND_TRANSITION_DELAY);
     };
 
     const handleTopCollapse = () => {
+        clearTimeout(topTimerRef.current);
+
         setShowAllTop(false);
+        setTopExpanding(false);
 
         document.getElementById('projects')?.scrollIntoView({
             behavior: 'smooth',
@@ -195,23 +235,27 @@ const Projects = () => {
     };
 
     // --------------------------------
-    // Show more GitHub repositories
+    // GitHub pagination
     // --------------------------------
+
     const handleGithubShowMore = () => {
         if (githubExpanding) return;
 
         setGithubExpanding(true);
 
-        expandTimerRef.current = setTimeout(() => {
-            setGithubPage((prev) => prev + 1);
+        githubTimerRef.current = setTimeout(() => {
+            setGithubPage((previousPage) => previousPage + 1);
             setGithubExpanding(false);
-        }, 500);
+        }, EXPAND_TRANSITION_DELAY);
     };
 
     // --------------------------------
     // Format repository update date
     // --------------------------------
+
     const formatDate = (dateString) => {
+        if (!dateString) return 'Date unavailable';
+
         const date = new Date(dateString);
 
         if (Number.isNaN(date.getTime())) {
@@ -234,8 +278,17 @@ const Projects = () => {
     };
 
     // --------------------------------
-    // Visible projects and repositories
+    // Project image error handling
     // --------------------------------
+
+    const handleImageError = (event) => {
+        event.currentTarget.style.display = 'none';
+    };
+
+    // --------------------------------
+    // Visible projects
+    // --------------------------------
+
     const visibleTop = showAllTop
         ? topProjects
         : topProjects.slice(0, CARDS_PER_PAGE);
@@ -247,12 +300,24 @@ const Projects = () => {
     const hasMoreGithub = githubRepos.length > maxGithubVisible;
 
     const showViewAllGithub =
-        githubPage * CARDS_PER_PAGE >= GITHUB_VIEW_ALL_AFTER &&
-        hasMoreGithub;
+        maxGithubVisible >= GITHUB_VIEW_ALL_AFTER && hasMoreGithub;
+
+    // --------------------------------
+    // Retry handlers
+    // --------------------------------
+
+    const retryTopProjects = () => {
+        fetchTopProjects();
+    };
+
+    const retryGithubRepos = () => {
+        fetchGithubRepos();
+    };
 
     // --------------------------------
     // Render
     // --------------------------------
+
     return (
         <section
             id="projects"
@@ -264,10 +329,14 @@ const Projects = () => {
             <div className="container projects-container">
 
                 {/* SECTION HEADER */}
+
                 <div className="projects-hero-header">
 
                     <span className="projects-badge">
-                        <i className="bx bx-briefcase-alt-2" aria-hidden="true" />
+                        <i
+                            className="bx bx-briefcase-alt-2"
+                            aria-hidden="true"
+                        />
                         Portfolio Showcase {currentYear}
                     </span>
 
@@ -276,12 +345,13 @@ const Projects = () => {
                     </h2>
 
                     <p className="projects-main-subtitle">
-                        From full-stack applications to creative experiments —
-                        each project represents a unique challenge solved
-                        with modern technologies.
+                        From full-stack applications to creative experiments,
+                        each project reflects my passion for building
+                        meaningful digital experiences with modern technologies.
                     </p>
 
                     {/* FILTER TABS */}
+
                     <div
                         className="projects-tabs"
                         role="group"
@@ -310,12 +380,13 @@ const Projects = () => {
                             disabled={isTabSwitching}
                         >
                             <i className="bx bxl-github" aria-hidden="true" />
-                            GitHub
+                            GitHub Repositories
                         </button>
                     </div>
                 </div>
 
                 {/* TAB CONTENT */}
+
                 <div
                     className={`tab-content ${
                         isTabSwitching ? 'switching' : ''
@@ -325,16 +396,17 @@ const Projects = () => {
                     }
                 >
 
-                    {/* ==============================
-                        TOP PROJECTS TAB
-                    ============================== */}
+                    {/* =================================
+                        FEATURED PROJECTS
+                    ================================= */}
+
                     {activeTab === 'top' && (
                         <>
                             {topLoading && (
                                 <div className="panel-state">
                                     <Loader />
                                     <p className="panel-state-text">
-                                        Loading projects...
+                                        Loading featured projects...
                                     </p>
                                 </div>
                             )}
@@ -345,6 +417,7 @@ const Projects = () => {
                                         className="bx bx-error-circle"
                                         aria-hidden="true"
                                     />
+
                                     <p className="panel-state-text">
                                         {topError}
                                     </p>
@@ -352,8 +425,12 @@ const Projects = () => {
                                     <button
                                         type="button"
                                         className="panel-expand-btn"
-                                        onClick={fetchTopProjects}
+                                        onClick={retryTopProjects}
                                     >
+                                        <i
+                                            className="bx bx-refresh"
+                                            aria-hidden="true"
+                                        />
                                         Try Again
                                     </button>
                                 </div>
@@ -367,41 +444,63 @@ const Projects = () => {
                                         </div>
                                     ) : topProjects.length === 0 ? (
                                         <div className="panel-state">
+                                            <i
+                                                className="bx bx-folder-open"
+                                                aria-hidden="true"
+                                            />
                                             <p className="panel-state-text">
                                                 No featured projects available yet.
                                             </p>
                                         </div>
                                     ) : (
                                         <div className="projects-grid top-projects-grid">
+
                                             {visibleTop.map((project, index) => (
-                                                <div
-                                                    key={project.id ?? project.title}
+                                                <article
+                                                    key={
+                                                        project.id ??
+                                                        project.title ??
+                                                        index
+                                                    }
                                                     className="top-project-card"
                                                     style={{
                                                         '--card-index':
                                                             index % CARDS_PER_PAGE,
                                                     }}
                                                 >
+
                                                     {/* PROJECT IMAGE */}
+
                                                     {project.image && (
                                                         <div className="top-card-image">
                                                             <img
                                                                 src={project.image}
-                                                                alt={`${project.title} project preview`}
+                                                                alt={`${project.title} project screenshot`}
                                                                 loading="lazy"
+                                                                decoding="async"
+                                                                onError={handleImageError}
                                                             />
+
+                                                            <div className="project-image-overlay">
+                                                                <span>
+                                                                    Project Preview
+                                                                </span>
+                                                            </div>
                                                         </div>
                                                     )}
 
                                                     {/* PROJECT DETAILS */}
+
                                                     <div className="top-card-body">
 
                                                         <div className="top-card-header">
-                                                            <h4 className="top-card-title">
+
+                                                            <h3 className="top-card-title">
                                                                 {project.title}
-                                                            </h4>
+                                                            </h3>
 
                                                             <div className="top-card-actions">
+
                                                                 {project.github && (
                                                                     <a
                                                                         href={project.github}
@@ -433,6 +532,7 @@ const Projects = () => {
                                                                         />
                                                                     </a>
                                                                 )}
+
                                                             </div>
                                                         </div>
 
@@ -444,9 +544,9 @@ const Projects = () => {
                                                             project.tech.length > 0 && (
                                                                 <div className="top-card-tech">
                                                                     {project.tech.map(
-                                                                        (technology, index) => (
+                                                                        (technology, techIndex) => (
                                                                             <span
-                                                                                key={`${technology}-${index}`}
+                                                                                key={`${technology}-${techIndex}`}
                                                                                 className="tech-tag"
                                                                             >
                                                                                 {technology}
@@ -455,13 +555,16 @@ const Projects = () => {
                                                                     )}
                                                                 </div>
                                                             )}
+
                                                     </div>
-                                                </div>
+                                                </article>
                                             ))}
+
                                         </div>
                                     )}
 
                                     {/* SHOW MORE / LESS */}
+
                                     {topProjects.length > CARDS_PER_PAGE &&
                                         !isTabSwitching && (
                                             <div className="panel-expand-wrapper">
@@ -475,7 +578,7 @@ const Projects = () => {
                                                             className="panel-expand-btn"
                                                             onClick={handleTopExpand}
                                                         >
-                                                            <span>Show More</span>
+                                                            <span>Show More Projects</span>
                                                             <i
                                                                 className="bx bx-chevron-down"
                                                                 aria-hidden="true"
@@ -503,16 +606,17 @@ const Projects = () => {
                         </>
                     )}
 
-                    {/* ==============================
-                        GITHUB TAB
-                    ============================== */}
+                    {/* =================================
+                        GITHUB REPOSITORIES
+                    ================================= */}
+
                     {activeTab === 'github' && (
                         <>
                             {githubLoading && (
                                 <div className="panel-state">
                                     <Loader />
                                     <p className="panel-state-text">
-                                        Fetching repositories...
+                                        Fetching GitHub repositories...
                                     </p>
                                 </div>
                             )}
@@ -531,8 +635,12 @@ const Projects = () => {
                                     <button
                                         type="button"
                                         className="panel-expand-btn"
-                                        onClick={fetchGithubRepos}
+                                        onClick={retryGithubRepos}
                                     >
+                                        <i
+                                            className="bx bx-refresh"
+                                            aria-hidden="true"
+                                        />
                                         Try Again
                                     </button>
                                 </div>
@@ -546,12 +654,17 @@ const Projects = () => {
                                         </div>
                                     ) : githubRepos.length === 0 ? (
                                         <div className="panel-state">
+                                            <i
+                                                className="bx bx-folder-open"
+                                                aria-hidden="true"
+                                            />
                                             <p className="panel-state-text">
                                                 No public repositories found.
                                             </p>
                                         </div>
                                     ) : (
                                         <div className="projects-grid github-repos-grid">
+
                                             {visibleGithub.map((repo, index) => (
                                                 <a
                                                     key={repo.id}
@@ -565,6 +678,7 @@ const Projects = () => {
                                                             index % CARDS_PER_PAGE,
                                                     }}
                                                 >
+
                                                     <div className="repo-card-top">
 
                                                         <div className="repo-icon">
@@ -575,13 +689,18 @@ const Projects = () => {
                                                         </div>
 
                                                         <span className="repo-updated">
+                                                            <i
+                                                                className="bx bx-time-five"
+                                                                aria-hidden="true"
+                                                            />
                                                             {formatDate(repo.updated_at)}
                                                         </span>
+
                                                     </div>
 
-                                                    <h4 className="repo-name">
+                                                    <h3 className="repo-name">
                                                         {repo.name}
-                                                    </h4>
+                                                    </h3>
 
                                                     <p className="repo-desc">
                                                         {repo.description ||
@@ -596,7 +715,7 @@ const Projects = () => {
                                                                     className="lang-dot"
                                                                     style={{
                                                                         background:
-                                                                            langColors[repo.language] ||
+                                                                            LANG_COLORS[repo.language] ||
                                                                             '#8b949e',
                                                                     }}
                                                                 />
@@ -622,12 +741,15 @@ const Projects = () => {
                                                         </span>
 
                                                     </div>
+
                                                 </a>
                                             ))}
+
                                         </div>
                                     )}
 
                                     {/* GITHUB PAGINATION */}
+
                                     {!isTabSwitching &&
                                         githubRepos.length > 0 && (
                                             <div className="panel-expand-wrapper">
@@ -645,7 +767,7 @@ const Projects = () => {
                                                         />
 
                                                         <span>
-                                                            View Complete on GitHub
+                                                            View All Repositories
                                                         </span>
 
                                                         <i
@@ -662,14 +784,35 @@ const Projects = () => {
                                                             className="panel-expand-btn"
                                                             onClick={handleGithubShowMore}
                                                         >
-                                                            <span>Show More</span>
+                                                            <span>
+                                                                Show More Repositories
+                                                            </span>
                                                             <i
                                                                 className="bx bx-chevron-down"
                                                                 aria-hidden="true"
                                                             />
                                                         </button>
                                                     )
-                                                ) : null}
+                                                ) : (
+                                                    <a
+                                                        href={`https://github.com/${GITHUB_USERNAME}?tab=repositories`}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className="github-view-all-btn"
+                                                    >
+                                                        <i
+                                                            className="bx bxl-github"
+                                                            aria-hidden="true"
+                                                        />
+                                                        <span>
+                                                            Visit My GitHub Profile
+                                                        </span>
+                                                        <i
+                                                            className="bx bx-link-external"
+                                                            aria-hidden="true"
+                                                        />
+                                                    </a>
+                                                )}
 
                                             </div>
                                         )}

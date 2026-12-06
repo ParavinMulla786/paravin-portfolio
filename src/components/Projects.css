@@ -624,3 +624,272 @@
         border-radius: 12px;
     }
 }
+
+
+/* ==========================================
+   PROFESSIONAL PROJECTS FINAL ENHANCEMENTS
+   ========================================== */
+
+/* Main container */
+.container.projects-container {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+}
+
+/* Header layering */
+.projects-hero-header > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Project cards */
+.top-project-card {
+    min-width: 0;
+    height: 100%;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.72);
+}
+
+/* Project image */
+.top-card-image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    position: relative;
+    background: #e2e8f0;
+}
+
+.top-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.55s ease;
+}
+
+.top-project-card:hover .top-card-image img {
+    transform: scale(1.045);
+}
+
+/* Image bottom gradient */
+.top-card-image::after {
+    content: "";
+    position: absolute;
+    inset: 45% 0 0;
+    background: linear-gradient(
+        transparent,
+        rgba(15, 23, 42, 0.18)
+    );
+    pointer-events: none;
+}
+
+/* Card body */
+.top-card-body {
+    padding: 1.4rem;
+    min-width: 0;
+}
+
+/* Consistent project titles */
+.top-card-title {
+    font-size: 1.05rem;
+    font-weight: 750;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+/* Consistent description height */
+.top-card-desc {
+    min-height: 4.2rem;
+    line-height: 1.65;
+}
+
+/* Technology tags */
+.top-card-tech {
+    gap: 0.45rem;
+}
+
+.tech-tag {
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.tech-tag:hover {
+    background: #6366f1;
+    color: #fff;
+    border-color: #6366f1;
+}
+
+/* Project actions */
+.top-card-link {
+    flex-shrink: 0;
+    transition: all 0.25s ease;
+}
+
+.top-card-link:focus-visible,
+.projects-tab:focus-visible,
+.panel-expand-btn:focus-visible,
+.github-view-all-btn:focus-visible {
+    outline: 3px solid #818cf8;
+    outline-offset: 3px;
+}
+
+/* GitHub cards */
+.github-repo-card {
+    min-width: 0;
+    min-height: 190px;
+    border-radius: 16px;
+}
+
+.repo-name {
+    overflow-wrap: anywhere;
+}
+
+/* Smooth transitions */
+.projects-tab,
+.top-project-card,
+.github-repo-card,
+.panel-expand-btn,
+.github-view-all-btn {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ==========================================
+   DARK MODE
+   ========================================== */
+
+body.dark-mode .projects-main-title {
+    background: linear-gradient(
+        135deg,
+        #f8fafc,
+        #cbd5e1
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+body.dark-mode .projects-main-subtitle {
+    color: #a1a1aa;
+}
+
+body.dark-mode .projects-hero-header {
+    background: rgba(15, 23, 42, 0.55);
+    border-color: rgba(148, 163, 184, 0.12);
+}
+
+body.dark-mode .projects-tabs {
+    background: rgba(15, 23, 42, 0.7);
+    border-color: rgba(148, 163, 184, 0.15);
+}
+
+body.dark-mode .projects-tab {
+    color: #a1a1aa;
+}
+
+body.dark-mode .projects-tab:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+body.dark-mode .projects-tab.active {
+    color: #fff;
+    background: linear-gradient(135deg, #6366f1, #7c3aed);
+}
+
+body.dark-mode .top-project-card,
+body.dark-mode .github-repo-card {
+    background: rgba(15, 23, 42, 0.78);
+    border-color: rgba(148, 163, 184, 0.15);
+}
+
+body.dark-mode .top-card-title,
+body.dark-mode .repo-name {
+    color: #f1f5f9;
+}
+
+body.dark-mode .top-card-desc,
+body.dark-mode .repo-desc {
+    color: #a1a1aa;
+}
+
+body.dark-mode .repo-lang {
+    color: #cbd5e1;
+}
+
+body.dark-mode .tech-tag {
+    color: #a5b4fc;
+    background: rgba(99, 102, 241, 0.12);
+    border-color: rgba(99, 102, 241, 0.2);
+}
+
+body.dark-mode .panel-expand-btn {
+    background: rgba(99, 102, 241, 0.12);
+    color: #a5b4fc;
+    border-color: rgba(99, 102, 241, 0.3);
+}
+
+body.dark-mode .panel-expand-btn:hover {
+    background: #6366f1;
+    color: #fff;
+}
+
+body.dark-mode .repo-icon {
+    color: #a1a1aa;
+}
+
+/* ==========================================
+   RESPONSIVE POLISH
+   ========================================== */
+
+@media (max-width: 1024px) {
+    .projects-grid {
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .projects-section {
+        min-height: auto;
+    }
+
+    .top-card-desc {
+        min-height: auto;
+    }
+
+    .top-project-card:hover,
+    .github-repo-card:hover {
+        transform: translateY(-2px);
+    }
+}
+
+@media (max-width: 480px) {
+    .projects-container {
+        padding-inline: 0.8rem;
+    }
+
+    .top-card-header {
+        gap: 0.5rem;
+    }
+
+    .top-card-title {
+        font-size: 1rem;
+    }
+
+    .repo-meta {
+        gap: 0.7rem;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .projects-section *,
+    .projects-section *::before,
+    .projects-section *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
