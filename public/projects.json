@@ -3,13 +3,19 @@
   "projects": [
     {
       "id": 1,
-      "title": "EduLearn - Learning Management System",
-      "description": "A full-stack learning management platform with Admin, Instructor and Student roles. Features course management, JWT authentication, protected routes and cloud-based file uploads.",
-      "image": "/images/projects/edulearn.webp",
-      "github": "YOUR_EDULEARN_GITHUB_URL",
+      "title": "EduLearn – Learning Management System",
+      "description": "A full-stack Learning Management System featuring Admin, Instructor and Student roles. Includes course management, JWT-based authentication, role-based access control, protected routes and cloud-based file uploads.",
+      "github": "",
       "demo": "",
+      "category": "Learning platform",
+      "features": [
+        "Role-based access",
+        "Course management",
+        "JWT authentication",
+        "Cloud file uploads"
+      ],
       "tech": [
-        "React",
+        "React.js",
         "Node.js",
         "Express.js",
         "MongoDB",
@@ -19,13 +25,20 @@
     },
     {
       "id": 2,
-      "title": "Multi-Vendor E-Commerce",
-      "description": "A full-stack e-commerce application supporting Admin, Vendor and Customer roles with product management, authentication and shopping functionality.",
-      "image": "/images/projects/ecommerce.webp",
-      "github": "YOUR_ECOMMERCE_GITHUB_URL",
+      "title": "Multi-Vendor E-Commerce Platform",
+      "description": "A full-stack e-commerce platform with Admin, Vendor and Customer roles. Supports product management, vendor operations, user authentication and shopping functionality.",
+      "github": "https://github.com/ParavinMulla786/mern-ecommerce-frontend",
+      "image": "/images/image.png",
       "demo": "",
+      "category": "E-commerce",
+      "features": [
+        "Admin, vendor and customer roles",
+        "Product management",
+        "User authentication",
+        "Shopping functionality"
+      ],
       "tech": [
-        "React",
+        "React.js",
         "Node.js",
         "Express.js",
         "MongoDB",
@@ -35,16 +48,38 @@
     {
       "id": 3,
       "title": "Smart E-Waste Collection & Management",
-      "description": "A full-stack e-waste management application designed to manage electronic waste collection with dashboards, role-based access and REST API integration.",
-      "image": "/images/projects/ewaste.webp",
-      "github": "YOUR_EWASTE_GITHUB_URL",
-      "demo": "",
+      "description": "A full-stack application for managing electronic waste collection. Features role-based access control, dashboards, REST API integration and collection management functionality.",
+      "github": "https://github.com/ParavinMulla786/smart-ewaste-management-system",
+      "demo": "https://paravinmulla786.github.io/smart-ewaste-management-system/",
+      "category": "Environmental management",
+      "features": [
+        "Role-based access",
+        "Collection management",
+        "Dashboard views",
+        "REST API integration"
+      ],
       "tech": [
         "Java",
         "Spring Boot",
-        "React",
+        "React.js",
         "MongoDB",
-        "REST API"
+        "REST APIs"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Project Management System",
+      "description": "A project management application with a React.js frontend and a separate backend repository for managing application data.",
+      "github": "https://github.com/ParavinMulla786/project-management-frontend",
+      "demo": "",
+      "category": "Productivity",
+      "features": [
+        "React.js frontend",
+        "Separate backend repository"
+      ],
+      "tech": [
+        "React.js",
+        "JavaScript"
       ]
     }
   ]

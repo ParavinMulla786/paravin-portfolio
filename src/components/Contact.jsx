@@ -5,11 +5,13 @@ import './Contact.css';
 const INITIAL_FORM = {
     name: '',
     email: '',
+    subject: '',
     message: ''
 };
 
 const Contact = () => {
     const [formData, setFormData] = useState(INITIAL_FORM);
+    const [copyStatus, setCopyStatus] = useState('');
 
     const [status, setStatus] = useState({
         loading: false,
@@ -54,6 +56,7 @@ const Contact = () => {
 
             form.append('name', formData.name.trim());
             form.append('email', formData.email.trim());
+            form.append('subject', formData.subject.trim());
             form.append('message', formData.message.trim());
 
             await fetch(scriptURL, {
@@ -65,7 +68,7 @@ const Contact = () => {
             setStatus({
                 loading: false,
                 type: 'success',
-                message: 'Your message was submitted. Thank you for contacting me!'
+                message: 'Your request was sent to the configured form endpoint. The endpoint does not provide a confirmation response.'
             });
 
             setFormData(INITIAL_FORM);
@@ -143,6 +146,23 @@ const Contact = () => {
                     </div>
 
                     <div className="form-group">
+                        <label htmlFor="contact-subject">Subject</label>
+
+                        <input
+                            id="contact-subject"
+                            type="text"
+                            name="subject"
+                            value={formData.subject}
+                            onChange={handleChange}
+                            placeholder="What would you like to discuss?"
+                            maxLength={160}
+                            required
+                            className="form-input"
+                            disabled={status.loading}
+                        />
+                    </div>
+
+                    <div className="form-group">
                         <label htmlFor="contact-message">Your Message</label>
 
                         <textarea
@@ -171,7 +191,7 @@ const Contact = () => {
                                 {status.loading
                                     ? 'Sending...'
                                     : isSuccess
-                                    ? 'Submitted'
+                                    ? 'Request Sent'
                                     : isError
                                     ? 'Try Again'
                                     : 'Send Message'}
@@ -209,13 +229,13 @@ const Contact = () => {
                     <p>Or connect with me directly</p>
 
                     <div className="contact-social-items">
-                    <a
-    href="mailto:paravinmulla2004@gmail.com?subject=Portfolio%20Contact&body=Hello%20Paravin,"
-    target="_self"
->
-    <i className="bx bx-envelope" />
-    Email
-</a>
+                        <a
+                            href="mailto:paravinmulla2004@gmail.com?subject=Portfolio%20Contact&body=Hello%20Paravin,"
+                            target="_self"
+                        >
+                            <i className="bx bx-envelope" />
+                            Email
+                        </a>
 
                         <a
                             href="https://github.com/ParavinMulla786"
@@ -235,6 +255,28 @@ const Contact = () => {
                             LinkedIn
                         </a>
                     </div>
+
+                    <button
+                        type="button"
+                        className="copy-email-btn"
+                        onClick={async () => {
+                            try {
+                                await navigator.clipboard.writeText('paravinmulla2004@gmail.com');
+                                setCopyStatus('Email address copied to clipboard.');
+                            } catch {
+                                setCopyStatus('Clipboard access was unavailable. Please copy the email address manually.');
+                            }
+                        }}
+                    >
+                        <i className="bx bx-copy" aria-hidden="true" />
+                        Copy email address
+                    </button>
+
+                    {copyStatus && (
+                        <p className="copy-email-status" role="status" aria-live="polite">
+                            {copyStatus}
+                        </p>
+                    )}
                 </div>
 
             </div>

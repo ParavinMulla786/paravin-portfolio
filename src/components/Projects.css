@@ -208,6 +208,7 @@
     will-change: transform, opacity;
     position: relative;
     overflow: hidden;
+    min-height: 470px;
 }
 
 .reveal.active .top-project-card {

@@ -42,6 +42,13 @@ const achievements = [
     },
 ];
 
+const profileHighlights = [
+    { icon: 'bx bx-graduation', title: '2026 Graduate', detail: 'Computer Science Engineering' },
+    { icon: 'bx bx-briefcase-alt-2', title: '6 Months', detail: 'MERN Stack internship' },
+    { icon: 'bx bx-layer', title: 'Full Stack', detail: 'Frontend, APIs and databases' },
+    { icon: 'bx bx-check-shield', title: 'Open to Work', detail: 'Developer opportunities' },
+];
+
 const AboutMe = () => {
     const sectionRef = useRef(null);
 
@@ -65,6 +72,7 @@ const AboutMe = () => {
 
     return (
         <section
+            id="about"
             className="about-me-section"
             ref={sectionRef}
             aria-label="About Paravin Mulla"
@@ -137,6 +145,18 @@ const AboutMe = () => {
                                 <i className="bx bx-code-alt" /> MERN Developer
                             </span>
 
+                        </div>
+
+                        <div className="am-profile-highlights" aria-label="Professional highlights">
+                            {profileHighlights.map((item) => (
+                                <article className="am-profile-highlight" key={item.title}>
+                                    <i className={`bx ${item.icon}`} aria-hidden="true" />
+                                    <div>
+                                        <h3>{item.title}</h3>
+                                        <p>{item.detail}</p>
+                                    </div>
+                                </article>
+                            ))}
                         </div>
                     </div>
 

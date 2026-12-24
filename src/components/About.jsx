@@ -1,93 +1,78 @@
 
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import './About.css';
-import main from '../assets/main.png';
+import profileImage from '../assets/main-img.webp';
 
 const GITHUB_USERNAME = 'ParavinMulla786';
 const GITHUB_URL = `https://github.com/${GITHUB_USERNAME}`;
 
-const AnimatedNumber = ({ value, duration = 1200, suffix = '' }) => {
-    const [displayValue, setDisplayValue] = useState(0);
-    const [hasAnimated, setHasAnimated] = useState(false);
-    const elementRef = useRef(null);
+const CACHE_KEY = 'paravin_github_profile_v3';
+const CACHE_DURATION = 24 * 60 * 60 * 1000;
 
-    const target = Math.max(0, Number(value) || 0);
+const INITIAL_GITHUB_DATA = {
+    repos: null,
+    joined: null,
+    avatarUrl: '',
+    languages: [],
+    lastPulse: {
+        name: 'Loading...',
+        date: ''
+    }
+};
 
-    useEffect(() => {
-        const element = elementRef.current;
-        if (!element) return;
-
-        const observer = new IntersectionObserver(([entry]) => {
-            if (!entry.isIntersecting || hasAnimated) return;
-
-            setHasAnimated(true);
-            const startTime = performance.now();
-
-            const animate = (currentTime) => {
-                const progress = Math.min(
-                    (currentTime - startTime) / duration,
-                    1
-                );
-
-                const eased = 1 - Math.pow(1 - progress, 3);
-
-                setDisplayValue(Math.floor(eased * target));
-
-                if (progress < 1) {
-                    requestAnimationFrame(animate);
-                } else {
-                    setDisplayValue(target);
-                }
-            };
-
-            requestAnimationFrame(animate);
-        }, { threshold: 0.2 });
-
-        observer.observe(element);
-
-        return () => observer.disconnect();
-    }, [target, duration, hasAnimated]);
-
+// Validate cached GitHub data before using it
+const isValidGitHubData = (data) => {
     return (
-        <span ref={elementRef} className="animated-num">
-            {displayValue.toLocaleString()}{suffix}
-        </span>
+        data &&
+        typeof data === 'object' &&
+        Array.isArray(data.languages) &&
+        data.lastPulse &&
+        typeof data.lastPulse === 'object'
     );
 };
 
+const AnimatedNumber = ({ value, suffix = '' }) => {
+    return <>{value}{suffix}</>;
+};
+
 const About = () => {
-    const [githubData, setGithubData] = useState({
-        repos: 0,
-        contributions: 0,
-        joined: '--',
-        avatarUrl: '',
-        languages: [],
-        lastPulse: {
-            name: 'Loading...',
-            date: ''
-        }
-    });
+    const [githubStatus, setGithubStatus] = useState('loading');
+    const [githubData, setGithubData] = useState(INITIAL_GITHUB_DATA);
 
     useEffect(() => {
         let cancelled = false;
 
         const fetchGitHubData = async () => {
-            const CACHE_KEY = 'paravin_github_stats_v2';
-            const CACHE_DURATION = 24 * 60 * 60 * 1000;
-
             try {
                 // Load cached data first
                 const cached = localStorage.getItem(CACHE_KEY);
 
                 if (cached) {
-                    const parsed = JSON.parse(cached);
+                    try {
+                        const parsed = JSON.parse(cached);
 
-                    if (
-                        parsed.data &&
-                        Date.now() - parsed.timestamp < CACHE_DURATION
-                    ) {
-                        if (!cancelled) setGithubData(parsed.data);
-                        return;
+                        if (
+                            parsed?.data &&
+                            isValidGitHubData(parsed.data) &&
+                            Date.now() - parsed.timestamp < CACHE_DURATION
+                        ) {
+                            if (!cancelled) {
+                                setGithubData({
+                                    ...INITIAL_GITHUB_DATA,
+                                    ...parsed.data,
+                                    lastPulse: {
+                                        ...INITIAL_GITHUB_DATA.lastPulse,
+                                        ...parsed.data.lastPulse
+                                    }
+                                });
+
+                                setGithubStatus('ready');
+                            }
+
+                            return;
+                        }
+                    } catch (cacheError) {
+                        console.warn('Invalid GitHub cache:', cacheError);
                     }
                 }
 
@@ -95,57 +80,35 @@ const About = () => {
                     Accept: 'application/vnd.github+json'
                 };
 
-                // Fetch GitHub information
-                const [profileRes, reposRes, statsRes] =
-                    await Promise.allSettled([
-                     fetch(
-    `https://api.github.com/users/${GITHUB_USERNAME}`,
-    { headers }
-),
-                        fetch(
-                            `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=100&type=public`,
-                            { headers }
-                        ),
-                        fetch(
-                            `https://github-contributions-api.jogruber.de/v4/${GITHUB_USERNAME}`
-                        )
-                    ]);
+                // Fetch GitHub profile and repositories
+                const [profileRes, reposRes] = await Promise.all([
+                    fetch(
+                        `https://api.github.com/users/${GITHUB_USERNAME}`,
+                        { headers }
+                    ),
+                    fetch(
+                        `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=100&type=public`,
+                        { headers }
+                    )
+                ]);
 
-                if (
-                    profileRes.status !== 'fulfilled' ||
-                    !profileRes.value.ok
-                ) {
-                    throw new Error('Unable to load GitHub profile');
+                if (!profileRes.ok || !reposRes.ok) {
+                    throw new Error('Unable to load GitHub information');
                 }
 
-                if (
-                    reposRes.status !== 'fulfilled' ||
-                    !reposRes.value.ok
-                ) {
-                    throw new Error('Unable to load GitHub repositories');
+                const [profile, repos] = await Promise.all([
+                    profileRes.json(),
+                    reposRes.json()
+                ]);
+
+                if (!Array.isArray(repos)) {
+                    throw new Error('Invalid GitHub repository response');
                 }
 
-                const profile = await profileRes.value.json();
-                const repos = await reposRes.value.json();
-
-                // Contributions are optional because this is a third-party API
-                let totalContributions = 0;
-
-                if (
-                    statsRes.status === 'fulfilled' &&
-                    statsRes.value.ok
-                ) {
-                    const stats = await statsRes.value.json();
-
-                    totalContributions = Object.values(
-                        stats.total || {}
-                    ).reduce((sum, count) => sum + count, 0);
-                }
-
-                // Use original repositories, excluding forks
+                // Exclude forked repositories
                 const ownRepos = repos.filter(repo => !repo.fork);
 
-                // Calculate repository language distribution
+                // Calculate language distribution
                 const languageCounts = {};
 
                 ownRepos.forEach(repo => {
@@ -159,8 +122,8 @@ const About = () => {
                     .sort((a, b) => b[1] - a[1])
                     .slice(0, 5);
 
-                const languageTotal = topLanguages.reduce(
-                    (sum, [, count]) => sum + count,
+                const languageTotal = Object.values(languageCounts).reduce(
+                    (sum, count) => sum + count,
                     0
                 );
 
@@ -171,7 +134,7 @@ const About = () => {
                     )
                 }));
 
-                // Most recently updated original repository
+                // Find latest updated original repository
                 const latestRepo = [...ownRepos].sort(
                     (a, b) =>
                         new Date(b.updated_at) - new Date(a.updated_at)
@@ -194,8 +157,10 @@ const About = () => {
                     };
 
                 const freshData = {
-                    repos: ownRepos.length,
-                    contributions: totalContributions,
+                    repos: Number.isFinite(profile.public_repos)
+                        ? profile.public_repos
+                        : ownRepos.length,
+
                     joined: profile.created_at
                         ? new Date(profile.created_at).toLocaleDateString(
                             'en-US',
@@ -205,6 +170,7 @@ const About = () => {
                             }
                         )
                         : '--',
+
                     avatarUrl: profile.avatar_url || '',
                     languages,
                     lastPulse
@@ -212,7 +178,9 @@ const About = () => {
 
                 if (!cancelled) {
                     setGithubData(freshData);
+                    setGithubStatus('ready');
 
+                    // Save data to local storage
                     try {
                         localStorage.setItem(
                             CACHE_KEY,
@@ -222,21 +190,54 @@ const About = () => {
                             })
                         );
                     } catch (storageError) {
-                        console.warn('GitHub cache unavailable:', storageError);
+                        console.warn(
+                            'GitHub cache unavailable:',
+                            storageError
+                        );
                     }
                 }
-            } catch (error) {
-                console.error('GitHub data error:', error);
 
-                // Keep cached data if the API is temporarily unavailable
+            } catch (error) {
+                console.error('GitHub API error:', error);
+
+                // Try previously cached data if API fails
                 try {
                     const cached = localStorage.getItem(CACHE_KEY);
 
-                    if (cached && !cancelled) {
-                        setGithubData(JSON.parse(cached).data);
+                    if (cached) {
+                        const parsed = JSON.parse(cached);
+
+                        if (
+                            parsed?.data &&
+                            isValidGitHubData(parsed.data) &&
+                            !cancelled
+                        ) {
+                            setGithubData({
+                                ...INITIAL_GITHUB_DATA,
+                                ...parsed.data,
+                                lastPulse: {
+                                    ...INITIAL_GITHUB_DATA.lastPulse,
+                                    ...parsed.data.lastPulse
+                                }
+                            });
+
+                            setGithubStatus('ready');
+                            return;
+                        }
                     }
-                } catch {
-                    console.warn('Unable to load cached GitHub data');
+                } catch (cacheError) {
+                    console.warn('Unable to restore GitHub cache:', cacheError);
+                }
+
+                if (!cancelled) {
+                    setGithubStatus('error');
+                    setGithubData({
+                        ...INITIAL_GITHUB_DATA,
+                        lastPulse: {
+                            name: 'Activity unavailable',
+                            date: ''
+                        }
+                    });
                 }
             }
         };
@@ -270,7 +271,7 @@ const About = () => {
     }, []);
 
     return (
-        <section id="about" className="section about-section">
+        <section id="github" className="section about-section">
             <div className="container">
 
                 {/* GitHub Activity */}
@@ -280,6 +281,7 @@ const About = () => {
                             <i className="bx bxl-github"></i>
                             GitHub Activity
                         </h2>
+
                         <p className="section-subtitle">
                             A snapshot of my repositories, technologies and
                             development activity.
@@ -312,8 +314,13 @@ const About = () => {
 
                             <div className="main-stat-badge">
                                 <span className="stat-value">
-                                    <AnimatedNumber value={githubData.repos} />
+                                    {githubStatus === 'ready'
+                                        ? (githubData.repos ?? 0).toLocaleString()
+                                        : githubStatus === 'loading'
+                                            ? 'Loading…'
+                                            : 'Unavailable'}
                                 </span>
+
                                 <span className="stat-label">
                                     Public Repositories
                                 </span>
@@ -324,7 +331,7 @@ const About = () => {
                         <div className="github-languages-section">
                             <div className="lang-header">
                                 <span className="lang-title">
-                                    Languages Across Repositories
+                                    Top Languages in Public Repositories
                                 </span>
 
                                 <div className="lang-legend">
@@ -337,6 +344,7 @@ const About = () => {
                                                 className="dot"
                                                 data-lang={lang.name}
                                             ></span>
+
                                             <span className="name">
                                                 {lang.name}
                                             </span>
@@ -345,40 +353,59 @@ const About = () => {
                                 </div>
                             </div>
 
-                            <div className="language-bar">
-                                {githubData.languages.map(lang => (
-                                    <div
-                                        key={lang.name}
-                                        className="lang-segment"
-                                        style={{
-                                            width: `${lang.percent}%`
-                                        }}
-                                        data-lang={lang.name}
-                                        title={`${lang.name}: ${lang.percent}%`}
-                                    ></div>
-                                ))}
-                            </div>
+                            {githubStatus === 'ready' &&
+                            githubData.languages.length > 0 ? (
+                                <div className="language-bar">
+                                    {githubData.languages.map(lang => (
+                                        <div
+                                            key={lang.name}
+                                            className="lang-segment"
+                                            style={{
+                                                width: `${lang.percent}%`
+                                            }}
+                                            data-lang={lang.name}
+                                            title={`${lang.name}: ${lang.percent}%`}
+                                        ></div>
+                                    ))}
+                                </div>
+                            ) : (
+                                <p className="github-data-note">
+                                    {githubStatus === 'loading'
+                                        ? 'Loading repository languages…'
+                                        : githubStatus === 'error'
+                                            ? 'Repository language details are unavailable right now.'
+                                            : 'No repository language data is available.'}
+                                </p>
+                            )}
                         </div>
 
                         {/* Statistics */}
                         <div className="github-lux-grid dual-col">
                             <div className="lux-stat-item">
                                 <span className="lux-label">
-                                    Total Contributions
+                                    GitHub Member Since
                                 </span>
-                                <span className="lux-value">
-                                    <AnimatedNumber
-                                        value={githubData.contributions}
-                                    />
+
+                                <span className="lux-value small">
+                                    {githubStatus === 'ready'
+                                        ? githubData.joined || 'Unavailable'
+                                        : githubStatus === 'loading'
+                                            ? 'Loading…'
+                                            : 'Unavailable'}
                                 </span>
                             </div>
 
                             <div className="lux-stat-item">
                                 <span className="lux-label">
-                                    GitHub Member Since
+                                    Public repositories
                                 </span>
+
                                 <span className="lux-value small">
-                                    {githubData.joined}
+                                    {githubStatus === 'ready'
+                                        ? (githubData.repos ?? 0).toLocaleString()
+                                        : githubStatus === 'loading'
+                                            ? 'Loading…'
+                                            : 'Unavailable'}
                                 </span>
                             </div>
                         </div>
@@ -405,6 +432,7 @@ const About = () => {
                             <div className="last-pulse-card">
                                 <div className="pulse-indicator">
                                     <span className="pulse-dot"></span>
+
                                     <span className="pulse-label">
                                         Latest Repository Activity
                                     </span>
@@ -412,10 +440,12 @@ const About = () => {
 
                                 <div className="pulse-content">
                                     <span className="repo-name">
-                                        {githubData.lastPulse.name}
+                                        {githubData.lastPulse?.name ||
+                                            'No repository activity'}
                                     </span>
+
                                     <span className="update-date">
-                                        {githubData.lastPulse.date
+                                        {githubData.lastPulse?.date
                                             ? `Updated on ${githubData.lastPulse.date}`
                                             : 'No update available'}
                                     </span>
@@ -488,13 +518,15 @@ const About = () => {
                     <div className="bento-card-v2 profile-card-v2 reveal">
                         <div className="image-wrapper">
                             <img
-                                src={main}
+                                src={profileImage}
                                 alt="Paravin Mulla"
                                 loading="lazy"
+                                decoding="async"
                             />
 
                             <div className="profile-overlay">
                                 <h4>Paravin Mulla</h4>
+
                                 <span className="status-badge">
                                     Open to Opportunities
                                 </span>
@@ -515,16 +547,19 @@ const About = () => {
                                 alt="React"
                                 title="React"
                             />
+
                             <img
                                 src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg"
                                 alt="Node.js"
                                 title="Node.js"
                             />
+
                             <img
                                 src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg"
                                 alt="MongoDB"
                                 title="MongoDB"
                             />
+
                             <img
                                 src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg"
                                 alt="Java"
@@ -545,6 +580,7 @@ const About = () => {
                                 <span className="stat-val">
                                     <AnimatedNumber value={6} suffix="+" />
                                 </span>
+
                                 <span className="stat-lab">
                                     Months Internship
                                 </span>
@@ -554,6 +590,7 @@ const About = () => {
                                 <span className="stat-val">
                                     <AnimatedNumber value={3} />
                                 </span>
+
                                 <span className="stat-lab">
                                     Featured Projects
                                 </span>

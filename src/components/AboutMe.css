@@ -1,7 +1,7 @@
 
 /* ===================================================
-   ABOUT ME SECTION — Light Theme
-   Portfolio: Paravin Mulla
+   ABOUT ME SECTION
+   Original Background + Updated Text Colors
    =================================================== */
 
 .about-me-section {
@@ -9,11 +9,10 @@
     padding: 6rem 0 5rem;
     background: transparent;
     overflow: hidden;
+    color: #273449;
 }
 
-/* ===================================================
-   BACKGROUND ACCENTS
-   =================================================== */
+/* BACKGROUND ACCENTS — UNCHANGED */
 
 .am-bg-blob {
     position: absolute;
@@ -28,7 +27,7 @@
     height: 500px;
     background: radial-gradient(
         circle,
-        rgba(99, 102, 241, 0.08) 0%,
+        rgba(99, 102, 241, 0.10) 0%,
         transparent 70%
     );
     top: -80px;
@@ -40,16 +39,14 @@
     height: 400px;
     background: radial-gradient(
         circle,
-        rgba(236, 72, 153, 0.06) 0%,
+        rgba(147, 51, 234, 0.08) 0%,
         transparent 70%
     );
     bottom: -60px;
     right: -100px;
 }
 
-/* ===================================================
-   OUTER WRAPPER
-   =================================================== */
+/* OUTER WRAPPER */
 
 .am-outer {
     position: relative;
@@ -59,9 +56,7 @@
     gap: 4rem;
 }
 
-/* ===================================================
-   SCROLL REVEAL
-   =================================================== */
+/* SCROLL REVEAL */
 
 .am-reveal {
     opacity: 0;
@@ -77,9 +72,7 @@
     transform: translateY(0);
 }
 
-/* ===================================================
-   TOP ROW — INTRODUCTION + PROFILE PHOTO
-   =================================================== */
+/* TOP ROW */
 
 .am-top-row {
     display: grid;
@@ -88,9 +81,7 @@
     align-items: center;
 }
 
-/* ===================================================
-   LEFT COLUMN — INTRODUCTION
-   =================================================== */
+/* LEFT COLUMN */
 
 .am-left {
     display: flex;
@@ -98,37 +89,40 @@
     min-width: 0;
 }
 
-/* Eyebrow */
+/* EYEBROW */
 
 .am-eyebrow {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
     width: fit-content;
-    padding: 0.35rem 1rem;
+    padding: 0.4rem 1rem;
     margin-bottom: 1.25rem;
 
     font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
+    font-weight: 750;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
 
-    color: #6366f1;
-    background: rgba(99, 102, 241, 0.08);
-    border: 1px solid rgba(99, 102, 241, 0.2);
+    color: #075985;
+    background: rgba(99, 102, 241, 0.09);
+    border: 1px solid rgba(99, 102, 241, 0.24);
     border-radius: 100px;
+
+    box-shadow: 0 2px 10px rgba(99, 102, 241, 0.05);
 }
 
 .am-eyebrow i {
     font-size: 1rem;
+    color: #0057b8;
 }
 
-/* Heading */
+/* MAIN HEADING */
 
 .am-heading-wrapper {
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
+    gap: 0.4rem;
     margin-bottom: 1.4rem;
 }
 
@@ -137,22 +131,26 @@
     font-size: clamp(2rem, 4vw, 3rem);
     font-weight: 800;
     line-height: 1.15;
-    color: #0f172a;
+    letter-spacing: -0.035em;
+    color: #172033;
 }
+
+/* NAME */
 
 .am-name-highlight {
     background: linear-gradient(
-        135deg,
-        #857a03 0%,
-        #201f01 50%,
-        #8d7b00 100%
+        120deg,
+        #0057b8 0%,
+        #0077cc 45%,
+        #009e9e 100%
     );
+
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
 }
 
-/* Nickname / Designation */
+/* DESIGNATION */
 
 .am-nickname,
 .am-nickname a {
@@ -162,9 +160,9 @@
     font-family: monospace;
     font-size: clamp(1rem, 2vw, 1.25rem);
     font-weight: 700;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
 
-    color: #4b5766;
+    color: #007c91;
     text-decoration: none;
 
     transform-origin: left center;
@@ -172,82 +170,136 @@
 }
 
 .am-nickname:hover {
-    transform: scale(1.05);
+    transform: scale(1.04);
+    color: #005f73;
 }
 
-/* Introduction paragraphs */
+/* INTRODUCTION */
 
 .am-bio {
     margin-bottom: 0.9rem;
     font-size: 1rem;
-    line-height: 1.85;
-    color: #475569;
+    line-height: 1.9;
+    color: #374151;
+    font-weight: 400;
 }
 
 .am-bio strong {
-    color: #1e293b;
-    font-weight: 600;
+    color: #075985;
+    font-weight: 700;
 }
 
-/* ===================================================
-   QUICK INFORMATION TAGS
-   =================================================== */
+/* QUICK INFORMATION TAGS */
 
 .am-quick-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.6rem;
     margin-top: 1.4rem;
 }
 
 .am-tag {
     display: inline-flex;
     align-items: center;
-    gap: 0.3rem;
+    gap: 0.4rem;
 
-    padding: 0.4rem 0.9rem;
+    padding: 0.45rem 0.9rem;
 
     font-size: 0.78rem;
-    font-weight: 500;
-    color: #64748b;
+    font-weight: 600;
+    color: #334155;
 
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background: #f8faff;
+    border: 1px solid #dbe3f0;
     border-radius: 100px;
 
     transition:
+        color 0.25s ease,
         background 0.25s ease,
         border-color 0.25s ease,
-        transform 0.25s ease;
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
 .am-tag:hover {
-    background: #ffffff;
-    border-color: #c7d2fe;
+    color: #0057b8;
+    background: #eef2ff;
+    border-color: #a5b4fc;
     transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.08);
 }
 
 .am-tag i {
-    font-size: 0.9rem;
+    font-size: 0.95rem;
+    color: #0077a8;
 }
 
-/* Availability tag */
+.am-profile-highlights {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+    margin-top: 1.25rem;
+}
+
+.am-profile-highlight {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    min-width: 0;
+    padding: 0.8rem;
+    border: 1px solid rgba(129, 140, 248, 0.18);
+    border-radius: 14px;
+    background: rgba(99, 102, 241, 0.045);
+    transition: transform 220ms ease, border-color 220ms ease, background 220ms ease;
+}
+
+.am-profile-highlight:hover {
+    transform: translateY(-3px);
+    border-color: rgba(129, 140, 248, 0.42);
+    background: rgba(99, 102, 241, 0.09);
+}
+
+.am-profile-highlight > i {
+    flex: 0 0 auto;
+    color: #818cf8;
+    font-size: 1.2rem;
+}
+
+.am-profile-highlight h3 {
+    margin: 0 0 0.15rem;
+    color: var(--text-primary, #172033);
+    font-size: 0.83rem;
+}
+
+.am-profile-highlight p {
+    margin: 0;
+    color: var(--text-secondary, #475569);
+    font-size: 0.74rem;
+    line-height: 1.4;
+}
+
+/* AVAILABILITY TAG — UNCHANGED */
 
 .am-tag-available {
-    color: #059669;
-    background: rgba(16, 185, 129, 0.07);
-    border-color: rgba(16, 185, 129, 0.4);
-    font-weight: 600;
+    color: #047857;
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+    font-weight: 700;
+}
+
+.am-tag-available:hover {
+    color: #065f46;
+    background: #d1fae5;
+    border-color: #6ee7b7;
 }
 
 .am-tag-available i {
-    color: #10b981;
+    color: #059669;
     animation: pulse-dot 2s ease-in-out infinite;
 }
 
 @keyframes pulse-dot {
-    0%,
-    100% {
+    0%, 100% {
         opacity: 1;
     }
 
@@ -256,9 +308,7 @@
     }
 }
 
-/* ===================================================
-   RIGHT COLUMN — PROFILE PHOTO
-   =================================================== */
+/* RIGHT COLUMN — PHOTO */
 
 .am-right {
     display: flex;
@@ -283,11 +333,11 @@
     object-fit: cover;
     object-position: top center;
 
-    border: 3px solid rgba(99, 102, 241, 0.12);
+    border: 3px solid rgba(99, 102, 241, 0.18);
     border-radius: 24px;
 
     box-shadow:
-        0 20px 60px rgba(99, 102, 241, 0.15),
+        0 20px 60px rgba(99, 102, 241, 0.16),
         0 4px 16px rgba(0, 0, 0, 0.08);
 
     transition:
@@ -298,11 +348,11 @@
 .am-photo-frame:hover .am-photo {
     transform: translateY(-4px);
     box-shadow:
-        0 25px 65px rgba(99, 102, 241, 0.2),
+        0 25px 65px rgba(99, 102, 241, 0.23),
         0 8px 20px rgba(0, 0, 0, 0.1);
 }
 
-/* Photo badge */
+/* PHOTO BADGE */
 
 .am-photo-badge {
     position: absolute;
@@ -315,25 +365,26 @@
     justify-content: center;
     gap: 0.45rem;
 
-    padding: 0.55rem 1.2rem;
+    padding: 0.6rem 1.2rem;
 
     font-size: 0.8rem;
-    font-weight: 700;
-    color: #6366f1;
+    font-weight: 750;
+    color: #0057b8;
     white-space: nowrap;
 
     background: #ffffff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #c7d2fe;
     border-radius: 100px;
 
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 5px 22px rgba(79, 70, 229, 0.12);
 }
 
 .am-photo-badge i {
     font-size: 1rem;
+    color: #0077cc;
 }
 
-/* Decorative photo corners */
+/* DECORATIVE PHOTO CORNERS — UNCHANGED */
 
 .am-photo-deco {
     position: absolute;
@@ -351,44 +402,41 @@
     border-right: 3px solid #6366f1;
     border-radius: 0 12px 0 0;
 
-    opacity: 0.5;
+    opacity: 0.65;
 }
 
 .am-deco-2 {
     bottom: 20px;
     left: -12px;
 
-    border-bottom: 3px solid #ec4899;
-    border-left: 3px solid #ec4899;
+    border-bottom: 3px solid #9333ea;
+    border-left: 3px solid #9333ea;
     border-radius: 0 0 0 12px;
 
-    opacity: 0.5;
+    opacity: 0.65;
 }
 
-/* ===================================================
-   ACHIEVEMENTS SECTION HEADING
-   =================================================== */
+/* ACHIEVEMENTS HEADING */
 
 .am-sub-heading {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.6rem;
 
     margin-bottom: 1.75rem;
 
     font-size: 1.2rem;
-    font-weight: 700;
-    color: #1e293b;
+    font-weight: 800;
+    color: #172033;
+    letter-spacing: -0.02em;
 }
 
 .am-sub-heading i {
-    font-size: 1.35rem;
-    color: #6366f1;
+    font-size: 1.4rem;
+    color: #0077cc;
 }
 
-/* ===================================================
-   ACHIEVEMENTS GRID
-   =================================================== */
+/* ACHIEVEMENTS GRID */
 
 .am-achievements-grid {
     display: grid;
@@ -396,7 +444,7 @@
     gap: 1rem;
 }
 
-/* Achievement card */
+/* ACHIEVEMENT CARD */
 
 .am-ach-card {
     display: flex;
@@ -410,7 +458,9 @@
     border: 1px solid #e2e8f0;
     border-radius: 14px;
 
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    box-shadow:
+        0 2px 8px rgba(15, 23, 42, 0.035),
+        0 1px 3px rgba(15, 23, 42, 0.025);
 
     cursor: default;
 
@@ -422,13 +472,16 @@
 }
 
 .am-ach-card:hover {
-    border-color: rgba(99, 102, 241, 0.3);
-    background: #fafbff;
-    transform: translateY(-3px);
-    box-shadow: 0 8px 28px rgba(99, 102, 241, 0.1);
+    border-color: #a5b4fc;
+    background: #fafaff;
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 10px 30px rgba(99, 102, 241, 0.10),
+        0 3px 8px rgba(15, 23, 42, 0.04);
 }
 
-/* Achievement icon */
+/* ACHIEVEMENT ICON */
 
 .am-ach-icon {
     display: flex;
@@ -439,56 +492,69 @@
     width: 44px;
     height: 44px;
 
-    font-size: 1.35rem;
-    color: var(--ach-color, #6366f1);
+    font-size: 1.4rem;
+    color: var(--ach-color, #0077cc);
 
     background: color-mix(
         in srgb,
         var(--ach-color, #6366f1) 12%,
-        transparent
+        white
     );
 
     border: 1px solid color-mix(
         in srgb,
-        var(--ach-color, #6366f1) 22%,
-        transparent
+        var(--ach-color, #6366f1) 25%,
+        white
     );
 
     border-radius: 12px;
 
-    transition: transform 0.3s ease;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
 .am-ach-card:hover .am-ach-icon {
     transform: scale(1.1) rotate(-5deg);
+    box-shadow: 0 4px 12px color-mix(
+        in srgb,
+        var(--ach-color, #6366f1) 18%,
+        transparent
+    );
 }
 
-/* Achievement text */
+/* ACHIEVEMENT TEXT */
 
 .am-ach-text {
     min-width: 0;
 }
 
 .am-ach-text h4 {
-    margin-bottom: 0.3rem;
+    margin-bottom: 0.35rem;
 
     font-size: 0.92rem;
-    font-weight: 700;
-    line-height: 1.4;
-    color: #1e293b;
+    font-weight: 750;
+    line-height: 1.45;
+    color: #172033;
 }
 
 .am-ach-text p {
     margin: 0;
 
     font-size: 0.8rem;
-    line-height: 1.55;
-    color: #64748b;
+    line-height: 1.65;
+    color: #475569;
+    font-weight: 400;
 }
 
-/* ===================================================
-   TABLET RESPONSIVE — 1024px
-   =================================================== */
+/* TEXT SELECTION */
+
+.about-me-section ::selection {
+    color: #ffffff;
+    background: #0057b8;
+}
+
+/* TABLET RESPONSIVE — 1024px */
 
 @media (max-width: 1024px) {
     .about-me-section {
@@ -510,9 +576,7 @@
     }
 }
 
-/* ===================================================
-   MOBILE RESPONSIVE — 768px
-   =================================================== */
+/* MOBILE RESPONSIVE — 768px */
 
 @media (max-width: 768px) {
     .about-me-section {
@@ -527,8 +591,6 @@
         grid-template-columns: 1fr;
         gap: 2.5rem;
     }
-
-    /* Photo above introduction on mobile */
 
     .am-right {
         order: -1;
@@ -551,7 +613,7 @@
 
     .am-bio {
         font-size: 0.95rem;
-        line-height: 1.8;
+        line-height: 1.85;
     }
 
     .am-achievements-grid {
@@ -559,9 +621,7 @@
     }
 }
 
-/* ===================================================
-   SMALL MOBILE RESPONSIVE — 600px
-   =================================================== */
+/* SMALL MOBILE — 600px */
 
 @media (max-width: 600px) {
     .am-achievements-grid {
@@ -577,9 +637,7 @@
     }
 }
 
-/* ===================================================
-   EXTRA SMALL MOBILE — 480px
-   =================================================== */
+/* EXTRA SMALL MOBILE — 480px */
 
 @media (max-width: 480px) {
     .about-me-section {
@@ -638,9 +696,7 @@
     }
 }
 
-/* ===================================================
-   REDUCED MOTION — ACCESSIBILITY
-   =================================================== */
+/* REDUCED MOTION — ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
     .am-reveal,
@@ -666,4 +722,230 @@
     .am-photo-frame:hover .am-photo {
         transform: none;
     }
+}
+
+@media (max-width: 520px) {
+    .am-profile-highlights { grid-template-columns: 1fr; }
+}
+
+/* MAIN SECTION TEXT */
+.about-me-section {
+    color: #172033;
+}
+
+/* MAIN HEADING */
+.am-heading {
+    color: #101828;
+    font-weight: 900;
+}
+
+/* YOUR NAME — EYE-CATCHING GRADIENT */
+.am-name-highlight {
+    background: linear-gradient(
+        100deg,
+        #0047ab 0%,
+        #5b21b6 50%,
+        #a21caf 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* DESIGNATION */
+.am-nickname,
+.am-nickname a {
+    color: #6d28d9;
+    font-weight: 800;
+}
+
+.am-nickname:hover {
+    color: #4c1d95;
+}
+
+/* INTRODUCTION PARAGRAPH */
+.am-bio {
+    color: #263449;
+    font-weight: 500;
+}
+
+/* IMPORTANT WORDS */
+.am-bio strong {
+    color: #003f8c;
+    font-weight: 800;
+}
+
+/* EYEBROW */
+.am-eyebrow {
+    color: #3730a3;
+    font-weight: 800;
+}
+
+.am-eyebrow i {
+    color: #4f46e5;
+}
+
+/* INFORMATION TAGS */
+.am-tag {
+    color: #1e293b;
+    font-weight: 750;
+}
+
+.am-tag i {
+    color: #5b21b6;
+}
+
+.am-tag:hover {
+    color: #4c1d95;
+}
+
+/* PHOTO BADGE */
+.am-photo-badge {
+    color: #4c1d95;
+    font-weight: 800;
+}
+
+.am-photo-badge i {
+    color: #6d28d9;
+}
+
+/* ACHIEVEMENT SECTION HEADING */
+.am-sub-heading {
+    color: #101828;
+    font-weight: 900;
+}
+
+.am-sub-heading i {
+    color: #5b21b6;
+}
+
+/* ACHIEVEMENT CARD TITLES */
+.am-ach-text h4 {
+    color: #172554;
+    font-weight: 800;
+}
+
+/* ACHIEVEMENT DESCRIPTION */
+.am-ach-text p {
+    color: #334155;
+    font-weight: 500;
+}
+
+/* TEXT SELECTION */
+.about-me-section ::selection {
+    color: #ffffff;
+    background: #4c1d95;
+}
+/* ===== Vibrant Cobalt + Pink Text Theme ===== */
+
+.about-me-section {
+  color: #26364A;
+}
+
+.am-heading {
+  color: #0B1220;
+  font-weight: 900;
+}
+
+.am-name-highlight {
+  background: linear-gradient(
+    100deg,
+    #0066FF 0%,
+    #7C3AED 55%,
+    #E11D74 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 900;
+}
+
+.am-nickname,
+.am-nickname a {
+  color: #C026D3;
+  font-weight: 800;
+}
+
+.am-nickname a:hover {
+  color: #86198F;
+}
+
+.am-bio {
+  color: #26364A;
+  font-weight: 500;
+}
+
+.am-bio strong {
+  color: #0057D9;
+  font-weight: 800;
+}
+
+.am-eyebrow {
+  color: #6D28D9;
+  font-weight: 800;
+}
+
+.am-eyebrow svg {
+  color: #E11D74;
+}
+
+.am-tag {
+  color: #172554;
+  font-weight: 750;
+}
+
+.am-tag svg {
+  color: #7C3AED;
+}
+
+.am-tag:hover {
+  color: #C026D3;
+}
+
+.am-photo-badge {
+  color: #6D28D9;
+  font-weight: 800;
+}
+
+.am-photo-badge svg {
+  color: #E11D74;
+}
+
+.am-sub-heading {
+  color: #0B1220;
+  font-weight: 900;
+}
+
+.am-sub-heading svg {
+  color: #7C3AED;
+}
+
+.am-ach-text h4 {
+  color: #1D3B70;
+  font-weight: 800;
+}
+
+.am-ach-text p {
+  color: #3F5068;
+  font-weight: 500;
+}
+
+.about-me-section ::selection {
+  background: #0066FF;
+  color: #FFFFFF;
+}
+.am-bio {
+  color: #263238;
+  font-size: 17px;
+  line-height: 1.9;
+  font-weight: 500;
+}
+
+.am-bio strong {
+  color: #0066FF;
+  font-weight: 800;
+}
+
+.am-bio strong:nth-of-type(even) {
+  color: #E600A9;
 }

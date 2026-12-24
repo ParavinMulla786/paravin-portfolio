@@ -1,0 +1,195 @@
+/* Dark theme layer: loaded last, so it overrides the component styles */
+:root{--bg-primary:#0d1426;--bg-secondary:#111a30;--bg-tertiary:#18233f;--text-primary:#eef2ff;--text-secondary:#b4bfda;--text-tertiary:#8995b5;--glass-bg:rgba(20,30,56,.72);--glass-border:rgba(148,163,255,.16);--glass-shadow:0 12px 36px rgba(0,0,0,.35);color-scheme:dark}
+body{background:radial-gradient(circle at 15% 0%,#1d2257 0,transparent 45%),radial-gradient(circle at 90% 60%,#0b3045 0,transparent 40%),#080d1c;background-attachment:fixed}
+.header,.header.scrolled,.nav-mobile{background:rgba(8,13,28,.88);backdrop-filter:blur(14px)}
+.glass-card,.top-project-card,.github-repo-card,.bento-card-v2,.am-ach-card,.am-tag,.am-tag:hover,.contact-form,.skill-group,.contact-social-items a,.contact-social-items button,.projects-tabs,.detail-content,.footer,.lux-stat-item,.last-pulse-card{background:var(--glass-bg);border-color:var(--glass-border);color:var(--text-primary)}
+.section :is(h2,h3,h4),.about-me-section :is(h2,h3,h4),.footer :is(h3){color:var(--text-primary);-webkit-text-fill-color:currentColor}
+.section p,.about-me-section p,.footer p,.footer a,.form-group label{color:var(--text-secondary)}
+.form-input{background:#0a1124;color:var(--text-primary);border:1px solid var(--glass-border)}
+.hero-image{background:linear-gradient(#0d1426,#0d1426) padding-box,var(--primary-gradient) border-box}
+.skill-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem;flex:1;min-width:0}
+.skill-group{border:1px solid var(--glass-border);border-radius:1rem;padding:1.25rem}
+.skill-group>div{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+.skill-group button{display:flex;align-items:center;gap:.4rem;padding:.4rem .7rem;border:1px solid var(--glass-border);border-radius:.6rem;background:#18233f;color:var(--text-primary);cursor:pointer}
+.skill-group img{width:18px;height:18px}
+.skill-group img[src*="express"],.skill-group img[src*="github"]{filter:invert(1)}
+.project-features{margin:0 0 1rem 1.1rem;color:var(--text-secondary);font-size:.875rem}
+.top-project-card{transition:transform .25s,box-shadow .25s}
+.top-project-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(99,102,241,.25)}
+.contact-social-items button{display:inline-flex;align-items:center;gap:.4rem;padding:.7rem 1.1rem;border:1px solid var(--glass-border);border-radius:999px;cursor:pointer}
+.btn:active,.skill-group button:active{transform:scale(.96)}
+.back-to-top{position:fixed;right:1.25rem;bottom:1.25rem;z-index:900;width:44px;height:44px;border:0;border-radius:50%;background:var(--primary-gradient);color:#fff;font-size:1.5rem;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Premium portfolio refinements */
+.hero-resume-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    margin-top: 1rem;
+    color: var(--text-secondary);
+    font-size: .9rem;
+    font-weight: 700;
+}
+
+.hero-resume-link:hover {
+    color: #c7d2fe;
+}
+
+.nav-tools-btn {
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+}
+
+.skill-groups {
+    margin-top: 2.25rem;
+}
+
+.skill-group h3 {
+    font-size: 1.05rem;
+}
+
+.skill-group button:hover {
+    border-color: rgba(129, 140, 248, .45);
+    background: #202e50;
+    transform: translateY(-2px);
+}
+
+.copy-email-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    margin: 1.25rem auto 0;
+    padding: .7rem 1.1rem;
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    background: rgba(15, 23, 42, .45);
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.copy-email-btn:hover {
+    border-color: rgba(129, 140, 248, .45);
+    background: rgba(99, 102, 241, .16);
+}
+
+.copy-email-status {
+    margin-top: .75rem;
+    text-align: center;
+    font-size: .85rem;
+}
+
+.back-to-top {
+    bottom: 5rem;
+    box-shadow: 0 8px 24px rgba(79, 70, 229, .35);
+}
+
+.back-to-top:hover {
+    transform: translateY(-3px);
+}
+
+.section-heading h2,
+.experience-main h3,
+.explorer-card h3,
+.journey-item h3 {
+    letter-spacing: -.025em;
+}
+
+.experience-card,
+.explorer-card,
+.journey-item {
+    animation: premiumReveal .55s ease-out both;
+}
+
+@keyframes premiumReveal {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+    .back-to-top {
+        right: .75rem;
+        bottom: 4.75rem;
+    }
+
+    .hero-resume-link {
+        margin-bottom: .5rem;
+    }
+
+    .skill-groups {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Shared, viewport-triggered motion. Elements keep their layout while hidden. */
+.motion-ready :is(.experience-card, .journey-item, .skill-group, .skills-visual,
+    .tools-content, .tools-visual, .contact-heading, .contact-form,
+    .contact-social-links, .bento-card-v2, .github-impact,
+    .top-project-card, .github-repo-card) {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition: opacity 600ms cubic-bezier(.2,.7,.2,1),
+        transform 600ms cubic-bezier(.2,.7,.2,1),
+        box-shadow 300ms ease;
+    will-change: opacity, transform;
+}
+
+.motion-ready :is(.experience-card, .journey-item, .skill-group, .skills-visual,
+    .tools-content, .tools-visual, .contact-heading, .contact-form,
+    .contact-social-links, .bento-card-v2, .github-impact,
+    .top-project-card, .github-repo-card).motion-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    will-change: auto;
+}
+
+.motion-ready .journey-item:nth-child(2),
+.motion-ready .skill-group:nth-child(2) { transition-delay: 70ms; }
+.motion-ready .journey-item:nth-child(3),
+.motion-ready .skill-group:nth-child(3) { transition-delay: 140ms; }
+.motion-ready .journey-item:nth-child(4),
+.motion-ready .skill-group:nth-child(4) { transition-delay: 210ms; }
+.motion-ready .journey-item:nth-child(5),
+.motion-ready .skill-group:nth-child(5) { transition-delay: 280ms; }
+
+.skill-group {
+    transition: transform 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
+}
+.skill-group:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(0,0,0,.2);
+    border-color: rgba(129,140,248,.35);
+}
+.motion-ready .skill-group.motion-visible:hover { transform: translateY(-4px); }
+
+.top-card-image img { transition: transform 500ms cubic-bezier(.2,.7,.2,1); }
+.top-project-card:hover .top-card-image img { transform: scale(1.045); }
+.contact-social-items :is(a, button) { transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease; }
+.contact-social-items :is(a, button):hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(99,102,241,.18); }
+
+/* Slow ambient drift adds depth behind the existing hero treatment. */
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: -25%;
+    pointer-events: none;
+    z-index: 0;
+    background: radial-gradient(ellipse at 25% 35%, rgba(99,102,241,.10), transparent 38%),
+        radial-gradient(ellipse at 75% 65%, rgba(6,182,212,.08), transparent 34%);
+    animation: heroAmbient 18s ease-in-out infinite alternate;
+}
+@keyframes heroAmbient {
+    from { transform: translate3d(-1%, -1%, 0) scale(1); }
+    to { transform: translate3d(1%, 1%, 0) scale(1.035); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .motion-ready :is(.experience-card, .journey-item, .skill-group, .skills-visual,
+        .tools-content, .tools-visual, .contact-heading, .contact-form,
+        .contact-social-links, .bento-card-v2, .github-impact,
+        .top-project-card, .github-repo-card) {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+    .hero::before { animation: none !important; }
+}

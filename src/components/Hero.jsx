@@ -7,14 +7,13 @@ import mainimg from '../assets/main-img.webp';
 const roles = [
     'MERN Stack Developer',
     'React.js Developer',
-    'Node.js Developer',
     'Full Stack Developer',
     'Software Developer'
 ];
 
 const Hero = () => {
-    const gitHubBtnRef = useMagnetic(0.3);
-    const resumeBtnRef = useMagnetic(0.3);
+    const projectsBtnRef = useMagnetic(0.3);
+    const contactBtnRef = useMagnetic(0.3);
 
     const [currentRole, setCurrentRole] = useState(0);
     const [displayText, setDisplayText] = useState('');
@@ -95,7 +94,8 @@ const Hero = () => {
                                 src={mainimg}
                                 alt="Paravin Mulla, MERN Stack Developer"
                                 className="hero-image"
-                                fetchPriority="high"
+                                loading="eager"
+                                fetchpriority="high"
                                 decoding="async"
                             />
 
@@ -174,28 +174,33 @@ const Hero = () => {
                         >
 
                             <a
-                                ref={gitHubBtnRef}
-                                href="https://github.com/ParavinMulla786"
-                                target="_blank"
-                                rel="noopener noreferrer"
+                                ref={projectsBtnRef}
+                                href="#projects"
                                 className="btn btn-primary"
                             >
-                                <i className="bx bxl-github" aria-hidden="true" />
-                                View GitHub
+                                <i className="bx bx-folder-open" aria-hidden="true" />
+                                View Projects
                             </a>
 
                             <a
-                                ref={resumeBtnRef}
-                                href="/resume.pdf"
-                                target="_blank"
-                                rel="noopener noreferrer"
+                                ref={contactBtnRef}
+                                href="#contact"
                                 className="btn btn-secondary"
                             >
-                                <i className="bx bx-file" aria-hidden="true" />
-                                View Resume
+                                <i className="bx bx-envelope" aria-hidden="true" />
+                                Contact Me
                             </a>
 
                         </div>
+
+                        <a
+                            className="hero-resume-link"
+                            href="/resume.pdf"
+                            download
+                        >
+                            <i className="bx bx-download" aria-hidden="true" />
+                            Download Resume
+                        </a>
                     </div>
                 </div>
             </div>

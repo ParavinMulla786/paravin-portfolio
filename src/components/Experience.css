@@ -1,0 +1,130 @@
+.experience-section {
+    padding: 6rem 0;
+}
+
+.section-heading {
+    max-width: 760px;
+    margin: 0 auto 2.5rem;
+    text-align: center;
+}
+
+.section-kicker {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    color: #818cf8;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.section-heading h2 {
+    margin-bottom: 0.75rem;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+}
+
+.section-heading p {
+    color: var(--text-secondary);
+}
+
+.experience-card {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 2.5rem;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border: 1px solid var(--glass-border);
+    border-radius: 28px;
+    background: var(--glass-bg);
+    box-shadow: var(--glass-shadow);
+}
+
+.experience-date {
+    display: inline-flex;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid rgba(129, 140, 248, 0.25);
+    border-radius: 999px;
+    color: #a5b4fc;
+    background: rgba(99, 102, 241, 0.08);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.experience-main h3 {
+    margin: 1.1rem 0 0.5rem;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.experience-company {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: #c7d2fe;
+    font-weight: 700;
+}
+
+.experience-summary {
+    margin-top: 1.25rem;
+    color: var(--text-secondary);
+}
+
+.experience-technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 1.15rem;
+    padding: 0;
+    list-style: none;
+}
+
+.experience-technologies li {
+    padding: 0.32rem 0.65rem;
+    border: 1px solid rgba(129, 140, 248, 0.2);
+    border-radius: 999px;
+    background: rgba(99, 102, 241, 0.08);
+    color: var(--text-secondary);
+    font-size: 0.73rem;
+    font-weight: 650;
+}
+
+.experience-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.experience-item {
+    display: flex;
+    gap: 0.85rem;
+    padding: 1.1rem;
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    border-radius: 16px;
+    background: rgba(15, 23, 42, 0.35);
+}
+
+.experience-item > i {
+    flex: 0 0 auto;
+    color: #818cf8;
+    font-size: 1.35rem;
+}
+
+.experience-item h4 {
+    margin-bottom: 0.35rem;
+    font-size: 1rem;
+}
+
+.experience-item p {
+    color: var(--text-secondary);
+    font-size: 0.87rem;
+}
+
+@media (max-width: 820px) {
+    .experience-card {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .experience-grid {
+        grid-template-columns: 1fr;
+    }
+}

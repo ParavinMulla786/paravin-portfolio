@@ -1,9 +1,8 @@
 
 import { useState, useEffect } from 'react';
-import { TOOLS_URL } from '../constants';
 import './Header.css';
 
-const sections = ['home', 'projects', 'skills', 'about', 'contact'];
+const sections = ['home', 'about', 'skills', 'experience', 'projects', 'journey', 'github', 'contact'];
 
 const Header = () => {
     const [isScrolled, setIsScrolled] = useState(false);
@@ -32,6 +31,7 @@ const Header = () => {
                 setScrollProgress(Math.min(100, Math.max(0, progress)));
 
                 let currentSection = 'home';
+                let closestTop = -Infinity;
 
                 sections.forEach((section) => {
                     const element = document.getElementById(section);
@@ -39,8 +39,9 @@ const Header = () => {
                     if (element) {
                         const rect = element.getBoundingClientRect();
 
-                        if (rect.top <= 120) {
+                        if (rect.top <= 120 && rect.top > closestTop) {
                             currentSection = section;
+                            closestTop = rect.top;
                         }
                     }
                 });
@@ -79,7 +80,7 @@ const Header = () => {
     // Close mobile menu when switching to desktop width
     useEffect(() => {
         const handleResize = () => {
-            if (window.innerWidth > 768) {
+            if (window.innerWidth > 900) {
                 setIsMobileMenuOpen(false);
             }
         };
@@ -96,7 +97,9 @@ const Header = () => {
 
         if (element) {
             element.scrollIntoView({
-                behavior: 'smooth',
+                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                    ? 'auto'
+                    : 'smooth',
                 block: 'start'
             });
 
@@ -106,7 +109,7 @@ const Header = () => {
         setIsMobileMenuOpen(false);
     };
 
-    const renderNavLinks = () => (
+    const renderNavLinks = (isMobile = false) => (
         sections.map((section) => (
             <button
                 key={section}
@@ -114,6 +117,7 @@ const Header = () => {
                 onClick={() => scrollToSection(section)}
                 className={`nav-link ${activeSection === section ? 'active' : ''}`}
                 aria-current={activeSection === section ? 'location' : undefined}
+                tabIndex={isMobile && !isMobileMenuOpen ? -1 : undefined}
             >
                 {section.charAt(0).toUpperCase() + section.slice(1)}
             </button>
@@ -163,13 +167,12 @@ const Header = () => {
                         {renderNavLinks()}
 
                         <a
-                            href={TOOLS_URL}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                            href="/resume.pdf"
+                            download
                             className="nav-tools-btn"
                         >
-                            <i className="bx bx-rocket" aria-hidden="true" />
-                            Tools
+                            <i className="bx bx-download" aria-hidden="true" />
+                            Resume
                         </a>
                     </nav>
 
@@ -196,17 +199,16 @@ const Header = () => {
                     aria-label="Mobile navigation"
                     aria-hidden={!isMobileMenuOpen}
                 >
-                    {renderNavLinks()}
+                    {renderNavLinks(true)}
 
                     <a
-                        href={TOOLS_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        href="/resume.pdf"
+                        download
                         className="nav-tools-btn"
                         tabIndex={isMobileMenuOpen ? 0 : -1}
                     >
-                        <i className="bx bx-rocket" aria-hidden="true" />
-                        Tools &amp; Products
+                        <i className="bx bx-download" aria-hidden="true" />
+                        Download Resume
                     </a>
                 </nav>
             </div>

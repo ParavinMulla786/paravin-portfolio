@@ -1,115 +1,27 @@
-import { useState, useRef, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import './Terminal.css';
+
+const COMMANDS = {
+    help: 'Available commands: help, about, skills, projects, experience, contact, github, resume, clear',
+    about: 'Paravin Mulla — MERN Stack Developer and Software Developer from Pune, India.',
+    skills: 'Frontend: React.js, JavaScript, HTML, CSS. Backend: Node.js, Express.js, REST APIs. Database: MongoDB, Mongoose, MySQL.',
+    projects: 'EduLearn LMS, Multi-Vendor E-Commerce, Smart E-Waste Management, Project Management System.',
+    experience: 'Approximately 6 months as a MERN Stack Developer Intern at Scalefull Technologies.',
+    contact: 'Email: paravinmulla2004@gmail.com',
+    github: 'Opening GitHub profile...',
+    resume: 'Opening resume.pdf...',
+};
 
 const Terminal = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [history, setHistory] = useState([
-        "Welcome to Samarpan's Shell (v1.0.4)",
-        "Type 'help' to see available commands."
+        "Paravin's developer terminal",
+        "Type 'help' to see available commands.",
     ]);
     const [input, setInput] = useState('');
-    const [pendingAction, setPendingAction] = useState(null);
-    const [position, setPosition] = useState({ x: -1, y: -1 }); // Initial hidden position
-    const terminalRef = useRef(null);
-    const isDragging = useRef(false);
-    const offset = useRef({ x: 0, y: 0 });
-
-    const commands = {
-        help: "Available: about, skills, projects, contact, clear, cd [section], kill, whoami",
-        about: "Samarpan: Full-Stack & AI dev. I build real-world AI solutions.",
-        skills: "React, Node, Python, AI (NLP/LLMs), Creative Design.",
-        projects: "Featured: AI Recipe App, Portfolio, E-commerce.",
-        whoami: "Samarpan. Developer. Designer. Problem Solver.",
-        contact: "Email: your@email.com | GitHub: owsam22",
-        resume: "Opening resume.pdf...",
-        clear: "clear",
-        kill: "kill",
-        exit: "kill"
-    };
-
-    const scrollToSection = (sectionId) => {
-        const element = document.getElementById(sectionId);
-        if (element) {
-            element.scrollIntoView({ behavior: 'smooth' });
-            return true;
-        }
-        return false;
-    };
-
-    const handleCommand = (e) => {
-        if (e.key === 'Enter') {
-            const rawInput = input.toLowerCase().trim();
-
-            // Handle Interactive flows (y/n)
-            if (pendingAction && (rawInput === 'y' || rawInput === 'yes')) {
-                scrollToSection(pendingAction);
-                setHistory(prev => [...prev, `> ${input}`, `Navigating to ${pendingAction}...`]);
-                setPendingAction(null);
-                setInput('');
-                return;
-            } else if (pendingAction && (rawInput === 'n' || rawInput === 'no')) {
-                setHistory(prev => [...prev, `> ${input}`, "Action cancelled."]);
-                setPendingAction(null);
-                setInput('');
-                return;
-            }
-
-            const parts = rawInput.split(' ');
-            const cmd = parts[0];
-            const arg = parts[1];
-
-            let response = commands[cmd] || `Command not found: ${cmd}. Type 'help' for assistance.`;
-
-            if (cmd === 'clear') {
-                setHistory([]);
-            } else if (cmd === 'kill' || cmd === 'exit') {
-                setIsOpen(false);
-            } else if (cmd === 'ls') {
-                if (arg === 'skills') {
-                    response = "Skills: React, Node, Python, AI Modules. \nGo to skills section? (y/n)";
-                    setPendingAction('skills');
-                } else if (arg === 'projects') {
-                    response = "Projects: AI Recipe App, Chat Dashboard, Portfolio. \nGo to projects section? (y/n)";
-                    setPendingAction('projects');
-                } else {
-                    response = "Usage: ls [skills|projects]";
-                }
-                setHistory(prev => [...prev, `> ${input}`, response]);
-            } else if (cmd === 'cd') {
-                if (scrollToSection(arg)) {
-                    response = `Navigating to ${arg}...`;
-                } else {
-                    response = `Section not found: ${arg}. Try: home, projects, skills, about, contact`;
-                }
-                setHistory(prev => [...prev, `> ${input}`, response]);
-            } else {
-                setHistory(prev => [...prev, `> ${input}`, response]);
-            }
-
-            if (cmd === 'resume') {
-                window.open('/resume.pdf', '_blank');
-            }
-
-            setInput('');
-        }
-    };
-
-    // Initialize position after component mounts if hidden
-    useEffect(() => {
-        if (position.x === -1) {
-            setPosition({ x: window.innerWidth - 350, y: window.innerHeight - 300 });
-        }
-    }, [position]);
-
-    const handleMouseDown = (e) => {
-        if (e.target.closest('.terminal-header')) {
-            isDragging.current = true;
-            offset.current = {
-                x: e.clientX - position.x,
-                y: e.clientY - position.y
-            };
-        }
-    };
+    const [typedBoot, setTypedBoot] = useState('');
+    const inputRef = useRef(null);
+    const bootText = "Welcome to Paravin's developer shell.";
 
     useEffect(() => {
         const handleKeyDown = (e) => {
@@ -118,69 +30,102 @@ const Terminal = () => {
             }
         };
 
-        const handleMouseMove = (e) => {
-            if (isDragging.current && terminalRef.current) {
-                setPosition({
-                    x: e.clientX - offset.current.x,
-                    y: e.clientY - offset.current.y
-                });
-            }
-        };
-
-        const handleMouseUp = () => {
-            isDragging.current = false;
-        };
-
         window.addEventListener('keydown', handleKeyDown);
-        window.addEventListener('mousemove', handleMouseMove);
-        window.addEventListener('mouseup', handleMouseUp);
-        return () => {
-            window.removeEventListener('keydown', handleKeyDown);
-            window.removeEventListener('mousemove', handleMouseMove);
-            window.removeEventListener('mouseup', handleMouseUp);
-        };
+        return () => window.removeEventListener('keydown', handleKeyDown);
     }, []);
+
+    useEffect(() => {
+        if (isOpen) inputRef.current?.focus();
+    }, [isOpen]);
+
+    useEffect(() => {
+        if (!isOpen) return;
+
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            setTypedBoot(bootText);
+            return;
+        }
+
+        if (typedBoot.length >= bootText.length) return;
+
+        const timer = window.setTimeout(() => {
+            setTypedBoot(bootText.slice(0, typedBoot.length + 1));
+        }, 35);
+
+        return () => window.clearTimeout(timer);
+    }, [isOpen, typedBoot, bootText]);
+
+    const handleCommand = (event) => {
+        if (event.key !== 'Enter') return;
+
+        const command = input.trim().toLowerCase();
+        if (!command) return;
+
+        if (command === 'clear') {
+            setHistory([]);
+            setInput('');
+            return;
+        }
+
+        const response = COMMANDS[command]
+            || `Command not found: ${command}. Type 'help' for available commands.`;
+
+        setHistory((previous) => [...previous, `> ${input.trim()}`, response]);
+        setInput('');
+
+        if (command === 'github') {
+            window.open('https://github.com/ParavinMulla786', '_blank', 'noopener,noreferrer');
+        }
+        if (command === 'resume') {
+            window.open('/resume.pdf', '_blank', 'noopener,noreferrer');
+        }
+    };
 
     if (!isOpen) {
         return (
-            <div className="terminal-launcher" onClick={() => setIsOpen(true)}>
-                <i className='bx bx-terminal'></i>
+            <button type="button" className="terminal-launcher" onClick={() => setIsOpen(true)} aria-label="Open developer terminal">
+                <i className="bx bx-terminal" aria-hidden="true" />
                 <span>Shell</span>
-            </div>
+            </button>
         );
     }
 
     return (
         <div
-            ref={terminalRef}
-            className="terminal-container fade-in"
-            style={{ left: position.x, top: position.y }}
-            onMouseDown={handleMouseDown}
+            className="terminal-container"
+            role="dialog"
+            aria-label="Interactive developer terminal"
         >
             <div className="terminal-header">
                 <div className="terminal-dots">
-                    <span className="dot red" onClick={() => setIsOpen(false)}></span>
-                    <span className="dot yellow"></span>
-                    <span className="dot green"></span>
+                    <button type="button" className="dot red" onClick={() => setIsOpen(false)} aria-label="Close terminal" />
+                    <span className="dot yellow" />
+                    <span className="dot green" />
                 </div>
-                <div className="terminal-title">samarpan@portfolio:~$</div>
+                <div className="terminal-title">paravin@portfolio:~$</div>
             </div>
-            <div className="terminal-body" onClick={() => document.getElementById('term-input').focus()}>
+            <div className="terminal-body" onClick={() => inputRef.current?.focus()}>
+                {typedBoot && (
+                    <div className="terminal-line terminal-boot">
+                        {typedBoot}
+                        {typedBoot.length < bootText.length && <span aria-hidden="true">_</span>}
+                    </div>
+                )}
                 <div className="terminal-history">
                     {history.map((line, i) => (
-                        <div key={i} className="terminal-line">{line}</div>
+                        <div key={`${line}-${i}`} className="terminal-line">{line}</div>
                     ))}
                 </div>
                 <div className="terminal-input-area">
                     <span className="prompt">&gt; </span>
                     <input
-                        id="term-input"
+                        ref={inputRef}
                         type="text"
                         value={input}
                         onChange={(e) => setInput(e.target.value)}
                         onKeyDown={handleCommand}
-                        autoFocus
                         spellCheck="false"
+                        aria-label="Terminal command"
                     />
                 </div>
             </div>

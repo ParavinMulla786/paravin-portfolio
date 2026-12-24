@@ -1,0 +1,116 @@
+.explorer-section {
+    padding: 6rem 0;
+}
+
+.explorer-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-bottom: 2.25rem;
+}
+
+.explorer-filters button {
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.45);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: 180ms ease;
+}
+
+.explorer-filters button:hover,
+.explorer-filters button.active {
+    color: #fff;
+    border-color: rgba(129, 140, 248, 0.5);
+    background: rgba(99, 102, 241, 0.22);
+}
+
+.explorer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.explorer-card {
+    padding: 1.5rem;
+    border: 1px solid var(--glass-border);
+    border-radius: 22px;
+    background: var(--glass-bg);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.18);
+    transition: transform 220ms ease, border-color 220ms ease;
+}
+
+.explorer-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(129, 140, 248, 0.45);
+}
+
+.explorer-card-top {
+    display: flex;
+    justify-content: space-between;
+    color: #a5b4fc;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.explorer-card h3 {
+    margin: 0.9rem 0 0.65rem;
+    font-size: 1.35rem;
+}
+
+.explorer-card p,
+.explorer-card li,
+.explorer-unavailable {
+    color: var(--text-secondary);
+}
+
+.explorer-card ul {
+    margin: 1rem 0;
+    padding-left: 1.1rem;
+}
+
+.explorer-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 1.1rem 0;
+}
+
+.explorer-tech span {
+    padding: 0.35rem 0.65rem;
+    border: 1px solid rgba(129, 140, 248, 0.18);
+    border-radius: 999px;
+    color: #c7d2fe;
+    background: rgba(99, 102, 241, 0.08);
+    font-size: 0.78rem;
+}
+
+.explorer-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.explorer-actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: #a5b4fc;
+    font-weight: 700;
+}
+
+.explorer-error {
+    color: #fca5a5;
+    text-align: center;
+}
+
+@media (max-width: 760px) {
+    .explorer-grid {
+        grid-template-columns: 1fr;
+    }
+}

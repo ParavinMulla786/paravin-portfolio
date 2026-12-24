@@ -228,6 +228,33 @@ const marqueeRows = [
     },
 ];
 
+const skillGroups = [
+    {
+        title: 'Frontend',
+        skills: ['HTML5', 'CSS3', 'JavaScript', 'React.js', 'Redux Toolkit', 'Bootstrap', 'Tailwind CSS'],
+    },
+    {
+        title: 'Backend',
+        skills: ['Node.js', 'Express.js', 'REST APIs', 'JWT Authentication'],
+    },
+    {
+        title: 'Database',
+        skills: ['MongoDB', 'MySQL'],
+    },
+    {
+        title: 'Programming',
+        skills: ['Core Java'],
+    },
+    {
+        title: 'Tools',
+        skills: ['Git', 'GitHub', 'VS Code', 'Postman'],
+    },
+];
+
+const skillLookup = new Map(
+    marqueeRows.flatMap((row) => row.skills).map((skill) => [skill.name, skill])
+);
+
 // --------------------------------------
 // MARQUEE ROW COMPONENT
 // --------------------------------------
@@ -311,6 +338,40 @@ const Skills = () => {
                 <h2 className="section-title">
                     Skills & Expertise
                 </h2>
+
+                <div className="skill-groups">
+                    {skillGroups.map((group) => (
+                        <div className="skill-group" key={group.title}>
+                            <h3>{group.title}</h3>
+                            <div>
+                                {group.skills.map((name) => {
+                                    const lookupName = ({ 'REST APIs': 'REST API', 'JWT Authentication': 'JWT', 'Core Java': 'Java' })[name] || name;
+                                    const skill = skillLookup.get(lookupName) || {
+                                        name,
+                                        category: group.title,
+                                        description: `Used as part of my ${group.title.toLowerCase()} development work.`,
+                                        level: 'Working knowledge',
+                                        experience: 'Project & learning experience',
+                                        icon: name === 'Tailwind CSS'
+                                            ? 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg'
+                                            : 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg',
+                                    };
+
+                                    return (
+                                        <button
+                                            type="button"
+                                            key={name}
+                                            onClick={() => setSelectedSkill(skill)}
+                                        >
+                                            <img src={skill.icon} alt="" loading="lazy" />
+                                            <span>{name}</span>
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                    ))}
+                </div>
 
                 <div className="skills-layout-wrapper">
 
